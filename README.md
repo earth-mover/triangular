@@ -22,7 +22,7 @@ points coincident) return an empty array of the correct shape. [CONTRACT.md](CON
 documents the exact behavior, including the few places it intentionally differs from
 `triangle`.
 
-`quadmesh_mean` regrids a 2-D grid with 1-D coordinates onto a canvas, equal bit for bit to
+`quadmesh_mean` regrids a 2-D grid with 1-D or 2-D coordinates onto a canvas, equal bit for bit to
 datashader's `Canvas.quadmesh` mean, with no runtime JIT:
 
 ```python

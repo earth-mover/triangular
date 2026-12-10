@@ -93,3 +93,49 @@ def test_rejects_bad_input(
 ) -> None:
     with pytest.raises(ValueError, match=match):
         triangular.quadmesh_mean(values, x, y, (0.0, 1.0), (0.0, 1.0), *size)
+
+
+def _curvilinear(n: int) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
+    u, v = np.meshgrid(np.arange(n) + 0.5, np.arange(n) + 0.5)
+    return u + 0.01 * v, v - 0.01 * u
+
+
+def test_curvilinear_quad_with_a_non_finite_corner_adds_nothing() -> None:
+    x, y = _curvilinear(20)
+    values = np.random.default_rng(0).normal(size=x.shape)
+    args = ((0.0, 20.0), (0.0, 20.0), 20, 20)
+    clean = triangular.quadmesh_mean(values, x, y, *args)
+    x[10, 10] = np.nan
+
+    got = triangular.quadmesh_mean(values, x, y, *args)
+
+    far = np.ones(got.shape, dtype=bool)
+    far[6:15, 6:15] = False
+    np.testing.assert_array_equal(got[far], clean[far])
+    assert np.isnan(got[10, 10])
+
+
+def test_curvilinear_reads_strided_values_and_casts_integers() -> None:
+    x, y = _curvilinear(12)
+    values = np.arange(24 * 12).reshape(24, 12)
+    args = ((0.0, 12.0), (0.0, 12.0), 7, 9)
+
+    got = triangular.quadmesh_mean(values[::2], x, y, *args)
+
+    expected = triangular.quadmesh_mean(values[::2].astype(np.float64), x, y, *args)
+    np.testing.assert_array_equal(got, expected)
+
+
+@pytest.mark.parametrize(
+    ("x", "y", "match"),
+    [
+        (np.zeros((3, 3)), np.zeros((3, 4)), "shape of values"),
+        (np.zeros((3, 4)), np.zeros(3), "shape of values"),
+        (np.zeros((1, 4)), np.zeros((1, 4)), "at least 2x2"),
+    ],
+)
+def test_curvilinear_rejects_bad_input(
+    x: npt.NDArray[np.float64], y: npt.NDArray[np.float64], match: str
+) -> None:
+    with pytest.raises(ValueError, match=match):
+        triangular.quadmesh_mean(np.ones(x.shape), x, y, (0.0, 1.0), (0.0, 1.0), 4, 4)

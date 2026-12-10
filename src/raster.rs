@@ -2,7 +2,7 @@ use rayon::prelude::*;
 use std::ops::{Add, Div, Mul, Sub};
 
 /// An output smaller than this runs on the calling thread: rayon dispatch costs more than the work.
-const PARALLEL_MIN_CELLS: usize = 1 << 16;
+pub(crate) const PARALLEL_MIN_CELLS: usize = 1 << 16;
 
 /// Coordinate arithmetic runs in the coordinate dtype, as numpy runs it, so float32 grids round alike.
 pub trait Coord:
@@ -317,7 +317,7 @@ impl<'a, V> Grid<'a, V> {
 
 /// A NaN adds +0.0, which changes no sum: a sum that starts at +0.0 is never -0.0.
 #[inline]
-fn add(sum: &mut f64, count: &mut u32, v: f64) {
+pub(crate) fn add(sum: &mut f64, count: &mut u32, v: f64) {
     let nan = v.is_nan();
     *sum += if nan { 0.0 } else { v };
     *count += u32::from(!nan);
@@ -397,7 +397,7 @@ fn add_runs<V: Copy + Into<f64>>(sums: &mut [f64], counts: &mut [u32], src: &[V]
     }
 }
 
-fn mean(sum: f64, count: u32) -> f64 {
+pub(crate) fn mean(sum: f64, count: u32) -> f64 {
     if count > 0 {
         sum / f64::from(count)
     } else {
@@ -572,7 +572,7 @@ fn block_means<V: Copy + Into<f64>>(
 }
 
 /// Rows of output one task fills, so repeated rows and running sums stay within a task.
-const BLOCK_ROWS: usize = 16;
+pub(crate) const BLOCK_ROWS: usize = 16;
 
 /// The `height` x `width` canvas `plan` gives from `grid`, row-major.
 #[must_use]

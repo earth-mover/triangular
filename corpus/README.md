@@ -105,4 +105,5 @@ datashader's `Canvas.quadmesh` mean, compared bit for bit by
 
 Categories: `regression` (grids and canvases from real rendering workloads), `tiles`
 (Web Mercator tiles over a 1-degree global grid), `layouts` (grids that exercise each of
-datashader's three paths) and `edge` (tiny canvases, ranges off the grid, NaN bands).
+datashader's three paths), `edge` (tiny canvases, ranges off the grid, NaN bands) and
+`curvilinear` (2-D coordinates: rotated, warped, polar and disk grids).
