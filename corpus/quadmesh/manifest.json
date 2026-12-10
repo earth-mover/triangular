@@ -2522,6 +2522,396 @@
       ],
       "nan_pixels": 14,
       "notes": ""
+    },
+    {
+      "name": "curvilinear_rotated_down",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_rotated_down.npz",
+      "shape": [
+        100,
+        150
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 48,
+      "height": 48,
+      "x_range": [
+        -25.0,
+        125.0
+      ],
+      "y_range": [
+        0.0,
+        125.0
+      ],
+      "nan_pixels": 697,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_rotated_up_f32",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_rotated_up_f32.npz",
+      "shape": [
+        5,
+        4
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -2.0,
+        5.0
+      ],
+      "y_range": [
+        -2.0,
+        5.0
+      ],
+      "nan_pixels": 38767,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_warped_nan_cells",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_warped_nan_cells.npz",
+      "shape": [
+        120,
+        90
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 200,
+      "height": 180,
+      "x_range": [
+        0.0,
+        1.2
+      ],
+      "y_range": [
+        -0.1,
+        1.1
+      ],
+      "nan_pixels": 15946,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_warped_f32_partial",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_warped_f32_partial.npz",
+      "shape": [
+        80,
+        80
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        0.4,
+        0.9
+      ],
+      "y_range": [
+        0.3,
+        0.8
+      ],
+      "nan_pixels": 1159,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_polar_wedges",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_polar_wedges.npz",
+      "shape": [
+        90,
+        30
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 128,
+      "height": 128,
+      "x_range": [
+        -3.5,
+        3.5
+      ],
+      "y_range": [
+        -3.5,
+        3.5
+      ],
+      "nan_pixels": 9780,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_disk_mercator",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_disk_mercator.npz",
+      "shape": [
+        150,
+        150
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -12000000.0,
+        12000000.0
+      ],
+      "y_range": [
+        -16000000.0,
+        16000000.0
+      ],
+      "nan_pixels": 17384,
+      "notes": "off-disk cells are NaN"
+    },
+    {
+      "name": "curvilinear_disk_mercator_f32_tile",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_disk_mercator_f32_tile.npz",
+      "shape": [
+        150,
+        150
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        0.0,
+        2500000.0
+      ],
+      "y_range": [
+        0.0,
+        2500000.0
+      ],
+      "nan_pixels": 0,
+      "notes": "float32 metres"
+    },
+    {
+      "name": "curvilinear_subpixel_quads",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_subpixel_quads.npz",
+      "shape": [
+        240,
+        240
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 16,
+      "height": 16,
+      "x_range": [
+        0.0,
+        200.0
+      ],
+      "y_range": [
+        0.0,
+        240.0
+      ],
+      "nan_pixels": 11,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_one_quad_fills",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_one_quad_fills.npz",
+      "shape": [
+        3,
+        3
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        0.2,
+        0.4
+      ],
+      "y_range": [
+        1.0,
+        1.2
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_off_canvas",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_off_canvas.npz",
+      "shape": [
+        10,
+        10
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 16,
+      "height": 16,
+      "x_range": [
+        100.0,
+        110.0
+      ],
+      "y_range": [
+        100.0,
+        110.0
+      ],
+      "nan_pixels": 256,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_one_pixel",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_one_pixel.npz",
+      "shape": [
+        40,
+        40
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 1,
+      "height": 1,
+      "x_range": [
+        0.0,
+        30.0
+      ],
+      "y_range": [
+        0.0,
+        40.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_flipped",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_flipped.npz",
+      "shape": [
+        30,
+        40
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 100,
+      "height": 60,
+      "x_range": [
+        -45.0,
+        5.0
+      ],
+      "y_range": [
+        -25.0,
+        25.0
+      ],
+      "nan_pixels": 3183,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_two_rows",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_two_rows.npz",
+      "shape": [
+        2,
+        50
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 120,
+      "height": 40,
+      "x_range": [
+        0.0,
+        50.0
+      ],
+      "y_range": [
+        -1.0,
+        6.0
+      ],
+      "nan_pixels": 3489,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_int_values",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_int_values.npz",
+      "shape": [
+        50,
+        50
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 90,
+      "height": 90,
+      "x_range": [
+        -30.0,
+        45.0
+      ],
+      "y_range": [
+        0.0,
+        70.0
+      ],
+      "nan_pixels": 4251,
+      "notes": ""
+    },
+    {
+      "name": "curvilinear_nan_band",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_nan_band.npz",
+      "shape": [
+        150,
+        150
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        0.0,
+        1.2
+      ],
+      "y_range": [
+        -0.1,
+        1.1
+      ],
+      "nan_pixels": 32816,
+      "notes": ""
     }
   ]
 }

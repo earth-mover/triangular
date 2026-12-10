@@ -22,6 +22,7 @@ use robust::{incircle, orient2d, Coord};
 #[cfg(feature = "python")]
 use std::borrow::Cow;
 
+pub mod curvilinear;
 mod exact;
 pub mod raster;
 
@@ -1357,11 +1358,124 @@ fn quadmesh_mean<'py>(
 }
 
 #[cfg(feature = "python")]
+enum Coords2<'py> {
+    F32(PyReadonlyArray2<'py, f32>),
+    F64(PyReadonlyArray2<'py, f64>),
+}
+
+#[cfg(feature = "python")]
+impl<'py> Coords2<'py> {
+    fn of(array: &Bound<'py, pyo3::PyAny>) -> PyResult<Self> {
+        if let Ok(c) = array.extract::<PyReadonlyArray2<'py, f32>>() {
+            return Ok(Self::F32(c));
+        }
+        Ok(Self::F64(array.extract()?))
+    }
+}
+
+#[cfg(feature = "python")]
+fn contiguous2<'a, T: numpy::Element>(c: &'a PyReadonlyArray2<'_, T>) -> PyResult<&'a [T]> {
+    c.as_slice()
+        .map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
+#[cfg(feature = "python")]
+fn curvilinear_detached<V: Copy + Into<f64> + Sync, X: raster::Coord, Y: raster::Coord>(
+    py: Python<'_>,
+    values: &[V],
+    (x, y): (&[X], &[Y]),
+    shape: (usize, usize),
+    ranges: ((f64, f64), (f64, f64)),
+    (width, height): (usize, usize),
+) -> Vec<f64> {
+    py.detach(|| curvilinear::apply(values, x, y, shape, ranges.0, ranges.1, width, height))
+}
+
+#[cfg(feature = "python")]
+fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
+    py: Python<'_>,
+    values: &PyReadonlyArray2<'_, V>,
+    x: &Coords2<'_>,
+    y: &Coords2<'_>,
+    ranges: ((f64, f64), (f64, f64)),
+    size: (usize, usize),
+) -> PyResult<Vec<f64>> {
+    let data = contiguous2(values)?;
+    let shape = values.as_array().dim();
+    Ok(match (x, y) {
+        (Coords2::F32(x), Coords2::F32(y)) => curvilinear_detached(
+            py,
+            data,
+            (contiguous2(x)?, contiguous2(y)?),
+            shape,
+            ranges,
+            size,
+        ),
+        (Coords2::F32(x), Coords2::F64(y)) => curvilinear_detached(
+            py,
+            data,
+            (contiguous2(x)?, contiguous2(y)?),
+            shape,
+            ranges,
+            size,
+        ),
+        (Coords2::F64(x), Coords2::F32(y)) => curvilinear_detached(
+            py,
+            data,
+            (contiguous2(x)?, contiguous2(y)?),
+            shape,
+            ranges,
+            size,
+        ),
+        (Coords2::F64(x), Coords2::F64(y)) => curvilinear_detached(
+            py,
+            data,
+            (contiguous2(x)?, contiguous2(y)?),
+            shape,
+            ranges,
+            size,
+        ),
+    })
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::needless_pass_by_value, clippy::too_many_arguments)]
+fn quadmesh_mean_curvilinear<'py>(
+    py: Python<'py>,
+    values: &Bound<'py, pyo3::PyAny>,
+    x: &Bound<'py, pyo3::PyAny>,
+    y: &Bound<'py, pyo3::PyAny>,
+    x_range: (f64, f64),
+    y_range: (f64, f64),
+    width: usize,
+    height: usize,
+) -> PyResult<Bound<'py, PyArray2<f64>>> {
+    let (ranges, size) = ((x_range, y_range), (width, height));
+    let (x, y) = (Coords2::of(x)?, Coords2::of(y)?);
+    let out = match values.extract::<PyReadonlyArray2<'py, f32>>() {
+        Ok(v) => curvilinear_values(py, &v, &x, &y, ranges, size)?,
+        Err(_) => curvilinear_values(
+            py,
+            &values.extract::<PyReadonlyArray2<'py, f64>>()?,
+            &x,
+            &y,
+            ranges,
+            size,
+        )?,
+    };
+    Array2::from_shape_vec((height, width), out)
+        .map(|arr| arr.into_pyarray(py))
+        .map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
+#[cfg(feature = "python")]
 #[pymodule(name = "_triangular")]
 fn triangular_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(delaunay, m)?)?;
     m.add_function(wrap_pyfunction!(convex_hull, m)?)?;
     m.add_function(wrap_pyfunction!(quadmesh_mean, m)?)?;
+    m.add_function(wrap_pyfunction!(quadmesh_mean_curvilinear, m)?)?;
     Ok(())
 }
 

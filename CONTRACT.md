@@ -55,11 +55,13 @@ convex_hull([[0,0],[1,0],[0,1]])       -> (3, 2)
 
 ## `quadmesh_mean(values, x, y, x_range, y_range, width, height) -> float64 (height, width)`
 
-The mean of a `(len(y), len(x))` grid on a `height` x `width` canvas, equal bit for bit to
-datashader's `Canvas.quadmesh` with its default mean reduction and 1-D coordinates. Row 0 is
-`y_range[0]`. The Python layer has already checked the shapes, cast `values`, `x` and `y` to
-float32 or float64, made `x` and `y` contiguous and finite with at least two entries each,
-and made the canvas at least 1x1.
+The mean of a 2-D grid on a `height` x `width` canvas, equal bit for bit to datashader's
+`Canvas.quadmesh` with its default mean reduction. Row 0 is `y_range[0]`. The Python layer
+has already checked the shapes, cast `values`, `x` and `y` to float32 or float64, and made
+the canvas at least 1x1. `x` and `y` are either both 1-D, contiguous and finite with at
+least two entries each, or both 2-D with the shape of `values`, at least 2x2.
+
+With 1-D coordinates:
 
 - Evenly spaced `x` and `y` (`numpy.allclose` to a `linspace`) on a canvas finer than the
   grid on both axes take the nearest cell. Coarser on both axes, a pixel takes the mean of
@@ -73,8 +75,21 @@ and made the canvas at least 1x1.
 - The core releases the GIL and splits large canvases by row across threads. Each pixel
   sums on one thread, so the result does not depend on the thread count.
 
+With 2-D coordinates (a curvilinear grid):
+
+- Cell corners are the mean of the four surrounding centers, extrapolated at the edges, as
+  datashader's `infer_interval_breaks_2d` makes them; `2 * c` and `0.25 * s` run in
+  float64 and round to the coordinate dtype, as numba runs them.
+- Corners shift and scale to the canvas in the coordinate dtype and truncate to int32.
+  Each cell adds to the pixels whose corner point falls inside its quad by datashader's
+  crossing test, and a quad less than a pixel wide or tall still adds to one pixel.
+- Cells sum in row-major order. A quad with a non-finite corner adds nothing; datashader
+  casts such a corner to an arbitrary integer, so it has no defined output there.
+- The core releases the GIL and splits large canvases by row across threads, as above.
+
 The tests compare against `tests/_quadmesh_reference.py`, a numpy port that matches
-datashader pixel for pixel, and against datashader's own output in `corpus/quadmesh/`.
+datashader pixel for pixel on 1-D coordinates, and against datashader's own output in
+`corpus/quadmesh/`.
 
 ```
 quadmesh_mean([[1, 2], [3, 4]], [0.5, 1.5], [0.5, 1.5], (0, 2), (0, 2), 1, 1) -> [[2.5]]

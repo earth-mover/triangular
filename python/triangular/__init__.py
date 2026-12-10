@@ -130,17 +130,20 @@ def quadmesh_mean(
     width: int,
     height: int,
 ) -> npt.NDArray[np.float64]:
-    """Regrid a 2-D grid with 1-D coordinates onto a canvas, as datashader's
-    ``Canvas.quadmesh`` mean does, bit for bit.
+    """Regrid a 2-D grid onto a canvas, as datashader's ``Canvas.quadmesh``
+    mean does, bit for bit.
 
     Parameters
     ----------
     values
-        A ``(len(y), len(x))`` array. float32 and float64 are read in place;
-        other dtypes are cast to float64.
+        A 2-D array. float32 and float64 are read in place; other dtypes are
+        cast to float64.
     x, y
-        Cell-center coordinates, at least two each, ascending or descending.
-        Arithmetic runs in their dtype, as it does in datashader.
+        Cell-center coordinates. Either both 1-D, with ``values`` of shape
+        ``(len(y), len(x))``, at least two each, finite, ascending or
+        descending; or both 2-D with the shape of ``values``, at least 2x2, for
+        a curvilinear grid. Arithmetic runs in their dtype, as it does in
+        datashader.
     x_range, y_range
         The canvas extent in coordinate units.
     width, height
@@ -149,35 +152,51 @@ def quadmesh_mean(
     Returns
     -------
     numpy.ndarray
-        A float64 ``(height, width)`` array; row 0 is ``y_range[0]``. Each pixel
-        is the nearest cell when the canvas is finer than the grid, and the mean
-        of the non-NaN cells under it otherwise; NaN where there are none.
+        A float64 ``(height, width)`` array; row 0 is ``y_range[0]``. With 1-D
+        coordinates each pixel is the nearest cell when the canvas is finer than
+        the grid, and the mean of the non-NaN cells under it otherwise. With 2-D
+        coordinates each pixel is the mean of the non-NaN cells whose quad
+        covers its corner point; a quad with a non-finite corner covers no
+        pixel. NaN where no cell contributes.
 
     Raises
     ------
     ValueError
-        If the shapes disagree, a coordinate is not finite, or the canvas is
-        empty.
+        If the shapes disagree, a 1-D coordinate is not finite, or the canvas
+        is empty.
     RuntimeError
         If the compiled ``_triangular`` extension is not available.
     """
     grid = _as_float(values)
+    if width < 1 or height < 1:
+        raise ValueError(f"The canvas must be at least 1x1; got {width}x{height}.")
+    ranges = (
+        (float(x_range[0]), float(x_range[1])),
+        (float(y_range[0]), float(y_range[1])),
+    )
+    if np.ndim(x) == 2 or np.ndim(y) == 2:
+        xs = np.ascontiguousarray(_as_float(x))
+        ys = np.ascontiguousarray(_as_float(y))
+        if grid.ndim != 2 or xs.shape != grid.shape or ys.shape != grid.shape:
+            raise ValueError(
+                "2-D x and y must both have the shape of values;"
+                f" got x {xs.shape}, y {ys.shape}, values {grid.shape}."
+            )
+        if min(grid.shape) < 2:
+            raise ValueError(
+                f"A curvilinear grid must be at least 2x2; got {grid.shape}."
+            )
+        if _triangular is None:
+            raise RuntimeError(_NOT_BUILT_MSG)
+        return _triangular.quadmesh_mean_curvilinear(
+            np.ascontiguousarray(grid), xs, ys, *ranges, int(width), int(height)
+        )
     xs, ys = _as_coords(x, "x"), _as_coords(y, "y")
     if grid.shape != (ys.shape[0], xs.shape[0]):
         raise ValueError(
             f"values must have shape (len(y), len(x)) = {(ys.shape[0], xs.shape[0])};"
             f" got {grid.shape}."
         )
-    if width < 1 or height < 1:
-        raise ValueError(f"The canvas must be at least 1x1; got {width}x{height}.")
     if _triangular is None:
         raise RuntimeError(_NOT_BUILT_MSG)
-    return _triangular.quadmesh_mean(
-        grid,
-        xs,
-        ys,
-        (float(x_range[0]), float(x_range[1])),
-        (float(y_range[0]), float(y_range[1])),
-        int(width),
-        int(height),
-    )
+    return _triangular.quadmesh_mean(grid, xs, ys, *ranges, int(width), int(height))
