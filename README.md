@@ -23,7 +23,8 @@ documents the exact behavior, including the few places it intentionally differs 
 `triangle`.
 
 `quadmesh_mean` regrids a 2-D grid with 1-D or 2-D coordinates onto a canvas, equal bit for bit to
-datashader's `Canvas.quadmesh` mean, with no runtime JIT:
+datashader's `Canvas.quadmesh` mean, with no runtime JIT. `quadmesh_first` does the same
+for datashader's `first` reduction on 2-D coordinates:
 
 ```python
 grid = np.arange(16, dtype=np.float32).reshape(4, 4)

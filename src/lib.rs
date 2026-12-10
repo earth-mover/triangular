@@ -1382,18 +1382,24 @@ fn contiguous2<'a, T: numpy::Element>(c: &'a PyReadonlyArray2<'_, T>) -> PyResul
 #[cfg(feature = "python")]
 fn curvilinear_detached<V: Copy + Into<f64> + Sync, X: raster::Coord, Y: raster::Coord>(
     py: Python<'_>,
+    reduction: curvilinear::Reduction,
     values: &[V],
     (x, y): (&[X], &[Y]),
     shape: (usize, usize),
     ranges: ((f64, f64), (f64, f64)),
     (width, height): (usize, usize),
 ) -> Vec<f64> {
-    py.detach(|| curvilinear::apply(values, x, y, shape, ranges.0, ranges.1, width, height))
+    py.detach(|| {
+        curvilinear::apply(
+            reduction, values, x, y, shape, ranges.0, ranges.1, width, height,
+        )
+    })
 }
 
 #[cfg(feature = "python")]
 fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
     py: Python<'_>,
+    reduction: curvilinear::Reduction,
     values: &PyReadonlyArray2<'_, V>,
     x: &Coords2<'_>,
     y: &Coords2<'_>,
@@ -1405,6 +1411,7 @@ fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
     Ok(match (x, y) {
         (Coords2::F32(x), Coords2::F32(y)) => curvilinear_detached(
             py,
+            reduction,
             data,
             (contiguous2(x)?, contiguous2(y)?),
             shape,
@@ -1413,6 +1420,7 @@ fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
         ),
         (Coords2::F32(x), Coords2::F64(y)) => curvilinear_detached(
             py,
+            reduction,
             data,
             (contiguous2(x)?, contiguous2(y)?),
             shape,
@@ -1421,6 +1429,7 @@ fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
         ),
         (Coords2::F64(x), Coords2::F32(y)) => curvilinear_detached(
             py,
+            reduction,
             data,
             (contiguous2(x)?, contiguous2(y)?),
             shape,
@@ -1429,6 +1438,7 @@ fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
         ),
         (Coords2::F64(x), Coords2::F64(y)) => curvilinear_detached(
             py,
+            reduction,
             data,
             (contiguous2(x)?, contiguous2(y)?),
             shape,
@@ -1441,7 +1451,7 @@ fn curvilinear_values<V: numpy::Element + Copy + Into<f64> + Sync>(
 #[cfg(feature = "python")]
 #[pyfunction]
 #[allow(clippy::needless_pass_by_value, clippy::too_many_arguments)]
-fn quadmesh_mean_curvilinear<'py>(
+fn quadmesh_curvilinear<'py>(
     py: Python<'py>,
     values: &Bound<'py, pyo3::PyAny>,
     x: &Bound<'py, pyo3::PyAny>,
@@ -1450,13 +1460,20 @@ fn quadmesh_mean_curvilinear<'py>(
     y_range: (f64, f64),
     width: usize,
     height: usize,
+    first: bool,
 ) -> PyResult<Bound<'py, PyArray2<f64>>> {
     let (ranges, size) = ((x_range, y_range), (width, height));
     let (x, y) = (Coords2::of(x)?, Coords2::of(y)?);
+    let reduction = if first {
+        curvilinear::Reduction::First
+    } else {
+        curvilinear::Reduction::Mean
+    };
     let out = match values.extract::<PyReadonlyArray2<'py, f32>>() {
-        Ok(v) => curvilinear_values(py, &v, &x, &y, ranges, size)?,
+        Ok(v) => curvilinear_values(py, reduction, &v, &x, &y, ranges, size)?,
         Err(_) => curvilinear_values(
             py,
+            reduction,
             &values.extract::<PyReadonlyArray2<'py, f64>>()?,
             &x,
             &y,
@@ -1475,7 +1492,7 @@ fn triangular_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(delaunay, m)?)?;
     m.add_function(wrap_pyfunction!(convex_hull, m)?)?;
     m.add_function(wrap_pyfunction!(quadmesh_mean, m)?)?;
-    m.add_function(wrap_pyfunction!(quadmesh_mean_curvilinear, m)?)?;
+    m.add_function(wrap_pyfunction!(quadmesh_curvilinear, m)?)?;
     Ok(())
 }
 

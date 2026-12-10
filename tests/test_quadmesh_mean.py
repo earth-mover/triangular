@@ -126,6 +126,24 @@ def test_curvilinear_reads_strided_values_and_casts_integers() -> None:
     np.testing.assert_array_equal(got, expected)
 
 
+def test_first_keeps_the_earliest_non_nan_cell() -> None:
+    x, y = _curvilinear(4)
+    values = np.arange(16.0).reshape(4, 4)
+    values[0, 0] = np.nan
+    args = ((0.0, 4.0), (0.0, 4.0), 1, 1)
+
+    got = triangular.quadmesh_first(values, x, y, *args)
+
+    np.testing.assert_array_equal(got, [[1.0]])
+
+
+def test_first_rejects_one_dimensional_coordinates() -> None:
+    with pytest.raises(ValueError, match="shape of values"):
+        triangular.quadmesh_first(
+            np.ones((2, 2)), [0.0, 1.0], [0.0, 1.0], (0.0, 1.0), (0.0, 1.0), 4, 4
+        )
+
+
 @pytest.mark.parametrize(
     ("x", "y", "match"),
     [

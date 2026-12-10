@@ -12,7 +12,7 @@ def quadmesh_mean(
     width: int,
     height: int,
 ) -> npt.NDArray[np.float64]: ...
-def quadmesh_mean_curvilinear(
+def quadmesh_curvilinear(
     values: npt.NDArray[np.float32 | np.float64],
     x: npt.NDArray[np.float32 | np.float64],
     y: npt.NDArray[np.float32 | np.float64],
@@ -20,4 +20,5 @@ def quadmesh_mean_curvilinear(
     y_range: tuple[float, float],
     width: int,
     height: int,
+    first: bool,
 ) -> npt.NDArray[np.float64]: ...
