@@ -95,3 +95,24 @@ The generator is deterministic (seed `20250106`) and idempotent: it clears and
 rewrites `cases/` and `manifest.json` on every run. Each reference call runs in a
 subprocess so that the collinear-`convex_hull` segfault cannot abort generation; the
 parent records a negative subprocess return code as `status == "segfault"`.
+
+## quadmesh corpus
+
+`quadmesh/` holds ground truth for `quadmesh_mean`: inputs paired with the output of
+datashader's `Canvas.quadmesh` mean, compared bit for bit by
+`tests/test_quadmesh_equivalence.py`. Each case is one `cases/<name>.npz` with `values`,
+`x`, `y` and `expected`. `manifest.json` records the canvas size, ranges and dtypes.
+
+Cases come from two places:
+
+- Harvested: the generator runs the test suites of datashader and, from a checkout,
+  xpublish-tiles with `Canvas.quadmesh` wrapped, and keeps every 2-D input with 1-D
+  finite coordinates. Case names carry the source prefix (`ds_`, `xpt_`) and the test
+  they came from. holoviews, geoviews and hvplot render regular grids with
+  `Canvas.raster`, so their tests add no cases.
+- Synthetic: Web Mercator tiles over a 1-degree global grid (`tiles`), grid layouts
+  that exercise each of datashader's three paths (`layouts`), and edge cases (`edge`).
+
+Autoranged canvases are stored with their resolved ranges. To regenerate, run the
+command in the docstring of `quadmesh/generate.py`. Set `XPUBLISH_TILES_CHECKOUT` to a
+synced xpublish-tiles checkout to include its tests.

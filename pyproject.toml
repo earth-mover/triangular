@@ -53,7 +53,7 @@ filterwarnings = [
 [tool.ruff]
 line-length = 88
 target-version = "py312"
-extend-exclude = [".venv", "corpus/cases"]
+extend-exclude = [".venv", "corpus/cases", "corpus/quadmesh/cases"]
 
 [tool.ruff.lint]
 select = [
@@ -90,7 +90,8 @@ venvPath = "."
 venv = ".venv"
 include = ["python", "tests", "corpus"]
 extraPaths = ["python", "tests"]
-exclude = ["**/__pycache__", ".venv", "corpus/cases"]
+# The quadmesh generator imports datashader, which is not a dev dependency.
+exclude = ["**/__pycache__", ".venv", "corpus/cases", "corpus/quadmesh"]
 typeCheckingMode = "standard"
 reportMissingTypeStubs = false
 reportMissingModuleSource = false

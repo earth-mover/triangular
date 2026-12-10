@@ -39,6 +39,7 @@ triangular.quadmesh_mean(
 python/triangular/   Python package: input coercion, validation, error contract.
 src/                 Rust geometry core, built with PyO3.
 corpus/              Validation corpus recorded from the triangle library.
+corpus/quadmesh/     quadmesh_mean corpus recorded from datashader.
 tests/               pytest suite: equivalence, invariants, degenerate cases, benchmarks.
 CONTRACT.md          Spec for the native core.
 ```

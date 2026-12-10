@@ -1,0 +1,2528 @@
+{
+  "datashader_version": "0.19.1",
+  "seed": 20250106,
+  "cases": [
+    {
+      "name": "ds_raster_quadmesh_autorange_downsample_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_autorange_downsample_0.npz",
+      "shape": [
+        4,
+        8
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 4,
+      "height": 2,
+      "x_range": [
+        0.5,
+        8.5
+      ],
+      "y_range": [
+        0.5,
+        4.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_autorange_downsample[numpy]"
+    },
+    {
+      "name": "ds_raster_quadmesh_autorange_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_autorange_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        0.5,
+        4.5
+      ],
+      "y_range": [
+        0.5,
+        2.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_autorange[numpy]"
+    },
+    {
+      "name": "ds_raster_quadmesh_autorange_chunked_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_autorange_chunked_0.npz",
+      "shape": [
+        3,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 6,
+      "x_range": [
+        0.5,
+        4.5
+      ],
+      "y_range": [
+        0.5,
+        3.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_autorange_chunked"
+    },
+    {
+      "name": "ds_raster_quadmesh_upsampley_and_downsamplex_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_upsampley_and_downsamplex_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 2,
+      "height": 4,
+      "x_range": [
+        0.5,
+        4.5
+      ],
+      "y_range": [
+        0.5,
+        2.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_upsampley_and_downsamplex[numpy]"
+    },
+    {
+      "name": "ds_raster_quadmesh_upsamplex_and_downsampley_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_upsamplex_and_downsampley_0.npz",
+      "shape": [
+        4,
+        2
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 4,
+      "height": 2,
+      "x_range": [
+        0.5,
+        2.5
+      ],
+      "y_range": [
+        0.5,
+        4.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_upsamplex_and_downsampley[numpy]"
+    },
+    {
+      "name": "ds_raster_quadmesh_autorange_reversed_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_autorange_reversed_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        -4.5,
+        -0.5
+      ],
+      "y_range": [
+        -2.5,
+        -0.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_autorange_reversed[numpy]"
+    },
+    {
+      "name": "ds_raster_quadmesh_manual_range_0",
+      "category": "ds",
+      "file": "cases/ds_raster_quadmesh_manual_range_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        1.0,
+        3.0
+      ],
+      "y_range": [
+        -1.0,
+        3.0
+      ],
+      "nan_pixels": 16,
+      "notes": "input of datashader 0.19.1 ::test_raster_quadmesh_manual_range[numpy]"
+    },
+    {
+      "name": "ds_raster_subpixel_quads_represented_0",
+      "category": "ds",
+      "file": "cases/ds_raster_subpixel_quads_represented_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        0.5,
+        16.5
+      ],
+      "y_range": [
+        0.5,
+        8.5
+      ],
+      "nan_pixels": 30,
+      "notes": "input of datashader 0.19.1 ::test_raster_subpixel_quads_represented[numpy]"
+    },
+    {
+      "name": "ds_rectilinear_quadmesh_autorange_0",
+      "category": "ds",
+      "file": "cases/ds_rectilinear_quadmesh_autorange_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        0.5,
+        10.5
+      ],
+      "y_range": [
+        0.5,
+        2.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_rectilinear_quadmesh_autorange[numpy]"
+    },
+    {
+      "name": "ds_rectilinear_quadmesh_autorange_chunked_0",
+      "category": "ds",
+      "file": "cases/ds_rectilinear_quadmesh_autorange_chunked_0.npz",
+      "shape": [
+        3,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 6,
+      "x_range": [
+        0.5,
+        10.5
+      ],
+      "y_range": [
+        0.5,
+        3.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_rectilinear_quadmesh_autorange_chunked"
+    },
+    {
+      "name": "ds_rect_quadmesh_autorange_reversed_0",
+      "category": "ds",
+      "file": "cases/ds_rect_quadmesh_autorange_reversed_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        -10.5,
+        -0.5
+      ],
+      "y_range": [
+        -2.5,
+        -0.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_rect_quadmesh_autorange_reversed[numpy]"
+    },
+    {
+      "name": "ds_rect_quadmesh_manual_range_0",
+      "category": "ds",
+      "file": "cases/ds_rect_quadmesh_manual_range_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        1.0,
+        3.0
+      ],
+      "y_range": [
+        -1.0,
+        3.0
+      ],
+      "nan_pixels": 16,
+      "notes": "input of datashader 0.19.1 ::test_rect_quadmesh_manual_range[numpy]"
+    },
+    {
+      "name": "ds_rect_subpixel_quads_represented_0",
+      "category": "ds",
+      "file": "cases/ds_rect_subpixel_quads_represented_0.npz",
+      "shape": [
+        2,
+        4
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "float64",
+        "int64"
+      ],
+      "width": 8,
+      "height": 4,
+      "x_range": [
+        0.0,
+        16.0
+      ],
+      "y_range": [
+        0.0,
+        8.0
+      ],
+      "nan_pixels": 30,
+      "notes": "input of datashader 0.19.1 ::test_rect_subpixel_quads_represented[numpy]"
+    },
+    {
+      "name": "ds_rectilinear_quadmesh_bbox_smaller_than_grid_0",
+      "category": "ds",
+      "file": "cases/ds_rectilinear_quadmesh_bbox_smaller_than_grid_0.npz",
+      "shape": [
+        3,
+        3
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        111445.0,
+        111483.0
+      ],
+      "y_range": [
+        10018715.0,
+        10018754.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_rectilinear_quadmesh_bbox_smaller_than_grid[numpy]"
+    },
+    {
+      "name": "ds_rectilinear_quadmesh_bbox_smaller_than_grid_1",
+      "category": "ds",
+      "file": "cases/ds_rectilinear_quadmesh_bbox_smaller_than_grid_1.npz",
+      "shape": [
+        3,
+        3
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        111445.0,
+        111483.0
+      ],
+      "y_range": [
+        10018715.0,
+        10018754.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_rectilinear_quadmesh_bbox_smaller_than_grid[numpy]"
+    },
+    {
+      "name": "ds_rectilinear_extra_padding_0",
+      "category": "ds",
+      "file": "cases/ds_rectilinear_extra_padding_0.npz",
+      "shape": [
+        7,
+        7
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "int64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -72.0,
+        -57.0
+      ],
+      "y_range": [
+        26.0,
+        37.0
+      ],
+      "nan_pixels": 53095,
+      "notes": "input of datashader 0.19.1 ::test_rectilinear_extra_padding"
+    },
+    {
+      "name": "ds_rectilinear_extra_padding_1",
+      "category": "ds",
+      "file": "cases/ds_rectilinear_extra_padding_1.npz",
+      "shape": [
+        7,
+        7
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "int64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -70.0,
+        -53.5
+      ],
+      "y_range": [
+        17.5,
+        43.0
+      ],
+      "nan_pixels": 58311,
+      "notes": "input of datashader 0.19.1 ::test_rectilinear_extra_padding"
+    },
+    {
+      "name": "ds_quadmesh_3d_0",
+      "category": "ds",
+      "file": "cases/ds_quadmesh_3d_0.npz",
+      "shape": [
+        16,
+        16
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 32,
+      "height": 32,
+      "x_range": [
+        -1.0,
+        1.0
+      ],
+      "y_range": [
+        -1.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_quadmesh_3d[raster-upsample-numpy]"
+    },
+    {
+      "name": "ds_quadmesh_3d_1",
+      "category": "ds",
+      "file": "cases/ds_quadmesh_3d_1.npz",
+      "shape": [
+        16,
+        16
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 32,
+      "height": 32,
+      "x_range": [
+        -1.0,
+        1.0
+      ],
+      "y_range": [
+        -1.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of datashader 0.19.1 ::test_quadmesh_3d[raster-upsample-numpy]"
+    },
+    {
+      "name": "xpt_pipeline_tiles_0",
+      "category": "xpt",
+      "file": "cases/xpt_pipeline_tiles_0.npz",
+      "shape": [
+        271,
+        365
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        10018754.17139459,
+        20037508.3427892
+      ],
+      "y_range": [
+        -10018754.17139459,
+        2.2351741790771484e-08
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_pipeline_tiles[-90->90,0->360-webmerc_equator_east(2/3/2)]"
+    },
+    {
+      "name": "xpt_pipeline_tiles_1",
+      "category": "xpt",
+      "file": "cases/xpt_pipeline_tiles_1.npz",
+      "shape": [
+        271,
+        365
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        10018754.171394635,
+        20037508.342789244
+      ],
+      "y_range": [
+        -2.2351741790771484e-08,
+        10018754.171394588
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_pipeline_tiles[-90->90,0->360-wgs84_prime_east(2/3/1)]"
+    },
+    {
+      "name": "xpt_pipeline_dtypes_0",
+      "category": "xpt",
+      "file": "cases/xpt_pipeline_dtypes_0.npz",
+      "shape": [
+        270,
+        365
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -2.2351741790771484e-08,
+        10018754.17139459
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        10018754.171394633
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_pipeline_dtypes[float32]"
+    },
+    {
+      "name": "xpt_pipeline_bad_bbox_0",
+      "category": "xpt",
+      "file": "cases/xpt_pipeline_bad_bbox_0.npz",
+      "shape": [
+        48,
+        95
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.3428,
+        -17532819.799950078
+      ],
+      "y_range": [
+        7514065.628550399,
+        10018754.17140032
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_pipeline_bad_bbox[90->-90,-180->180]"
+    },
+    {
+      "name": "xpt_issue_206_mock_renders_0",
+      "category": "xpt",
+      "file": "cases/xpt_issue_206_mock_renders_0.npz",
+      "shape": [
+        27,
+        17
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        -15028131.25709194
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        5009377.085697327
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_issue_206_mock_renders[tile1]"
+    },
+    {
+      "name": "xpt_raster_affine_matches_rectilinear_at_seam_0",
+      "category": "xpt",
+      "file": "cases/xpt_raster_affine_matches_rectilinear_at_seam_0.npz",
+      "shape": [
+        45,
+        19
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -5009377.085697327,
+        -2.2351741790771484e-08
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        5009377.085697327
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_raster_affine_matches_rectilinear_at_seam[tile4-False--180.0]"
+    },
+    {
+      "name": "xpt_raster_affine_matches_rectilinear_at_seam_1",
+      "category": "xpt",
+      "file": "cases/xpt_raster_affine_matches_rectilinear_at_seam_1.npz",
+      "shape": [
+        46,
+        19
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -5009377.085697327,
+        -2.2351741790771484e-08
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        5009377.085697327
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_raster_affine_matches_rectilinear_at_seam[tile4-False--180.0]"
+    },
+    {
+      "name": "xpt_global_nans_data_0",
+      "category": "xpt",
+      "file": "cases/xpt_global_nans_data_0.npz",
+      "shape": [
+        51,
+        65
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.3427892,
+        -15028131.257091895
+      ],
+      "y_range": [
+        5009377.085697282,
+        10018754.171394588
+      ],
+      "nan_pixels": 44828,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_global_nans_data[wgs84_equator_antimeridian_south_z3(3/0/2)]"
+    },
+    {
+      "name": "xpt_bad_latitude_coordinates_0",
+      "category": "xpt",
+      "file": "cases/xpt_bad_latitude_coordinates_0.npz",
+      "shape": [
+        92,
+        94
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        0.0,
+        2504688.542848654
+      ],
+      "y_range": [
+        -2504688.542848654,
+        0.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_bad_latitude_coordinates"
+    },
+    {
+      "name": "xpt_global_nans_data_1",
+      "category": "xpt",
+      "file": "cases/xpt_global_nans_data_1.npz",
+      "shape": [
+        123,
+        124
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        2.2351741790771484e-08,
+        10018754.171394635
+      ],
+      "y_range": [
+        -2.2351741790771484e-08,
+        10018754.171394588
+      ],
+      "nan_pixels": 43638,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_global_nans_data[wgs84_prime_meridian(2/2/1)]"
+    },
+    {
+      "name": "xpt_pipeline_dtypes_1",
+      "category": "xpt",
+      "file": "cases/xpt_pipeline_dtypes_1.npz",
+      "shape": [
+        270,
+        365
+      ],
+      "values_dtype": "int8",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -2.2351741790771484e-08,
+        10018754.17139459
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        10018754.171394633
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_pipeline_dtypes[int8]"
+    },
+    {
+      "name": "xpt_raster_affine_matches_rectilinear_at_seam_coarsened_0",
+      "category": "xpt",
+      "file": "cases/xpt_raster_affine_matches_rectilinear_at_seam_coarsened_0.npz",
+      "shape": [
+        176,
+        802
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_raster_affine_matches_rectilinear_at_seam_coarsened[tile0-0.0]"
+    },
+    {
+      "name": "xpt_raster_affine_matches_rectilinear_at_seam_coarsened_1",
+      "category": "xpt",
+      "file": "cases/xpt_raster_affine_matches_rectilinear_at_seam_coarsened_1.npz",
+      "shape": [
+        176,
+        802
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_raster_affine_matches_rectilinear_at_seam_coarsened[tile0-0.0]"
+    },
+    {
+      "name": "xpt_datashader_casting_0",
+      "category": "xpt",
+      "file": "cases/xpt_datashader_casting_0.npz",
+      "shape": [
+        3,
+        2
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -5.0,
+        5.0
+      ],
+      "y_range": [
+        -5.0,
+        5.0
+      ],
+      "nan_pixels": 61609,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_datashader_casting[f-2-continuous]"
+    },
+    {
+      "name": "xpt_datashader_casting_1",
+      "category": "xpt",
+      "file": "cases/xpt_datashader_casting_1.npz",
+      "shape": [
+        3,
+        2
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -5.0,
+        5.0
+      ],
+      "y_range": [
+        -5.0,
+        5.0
+      ],
+      "nan_pixels": 61609,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_datashader_casting[f-2-continuous]"
+    },
+    {
+      "name": "xpt_pipeline_bad_bbox_1",
+      "category": "xpt",
+      "file": "cases/xpt_pipeline_bad_bbox_1.npz",
+      "shape": [
+        48,
+        95
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.3428,
+        -17532819.799950078
+      ],
+      "y_range": [
+        7514065.628550399,
+        10018754.17140032
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_pipeline_bad_bbox[-90->90,0->360]"
+    },
+    {
+      "name": "xpt_global_6km_regression_0",
+      "category": "xpt",
+      "file": "cases/xpt_global_6km_regression_0.npz",
+      "shape": [
+        7,
+        8
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 512,
+      "height": 512,
+      "x_range": [
+        -20037508.342789244,
+        -20017940.46354824
+      ],
+      "y_range": [
+        4598451.621636216,
+        4618019.50087722
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_global_6km_regression[tile5-ds1]"
+    },
+    {
+      "name": "xpt_high_zoom_tile_global_dataset_0",
+      "category": "xpt",
+      "file": "cases/xpt_high_zoom_tile_global_dataset_0.npz",
+      "shape": [
+        5,
+        5
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        111445.1872398071,
+        111483.4057539478
+      ],
+      "y_range": [
+        10018715.95288047,
+        10018754.171394613
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_high_zoom_tile_global_dataset[-90->90,0->360]"
+    },
+    {
+      "name": "xpt_high_zoom_tile_global_dataset_1",
+      "category": "xpt",
+      "file": "cases/xpt_high_zoom_tile_global_dataset_1.npz",
+      "shape": [
+        5,
+        5
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        111445.1872398071,
+        111483.4057539478
+      ],
+      "y_range": [
+        10018715.95288047,
+        10018754.171394613
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_high_zoom_tile_global_dataset[-90->90,-180->180]"
+    },
+    {
+      "name": "xpt_global_6km_regression_1",
+      "category": "xpt",
+      "file": "cases/xpt_global_6km_regression_1.npz",
+      "shape": [
+        7,
+        8
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 512,
+      "height": 512,
+      "x_range": [
+        -20037508.342789244,
+        -20017940.46354824
+      ],
+      "y_range": [
+        4598451.621636216,
+        4618019.50087722
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_global_6km_regression[tile5-ds0]"
+    },
+    {
+      "name": "xpt_rectilinear_triangular_equivalency_0",
+      "category": "xpt",
+      "file": "cases/xpt_rectilinear_triangular_equivalency_0.npz",
+      "shape": [
+        246,
+        260
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_properties.py::test_rectilinear_triangular_equivalency"
+    },
+    {
+      "name": "xpt_zoom_in_doesnt_change_rendering_0",
+      "category": "xpt",
+      "file": "cases/xpt_zoom_in_doesnt_change_rendering_0.npz",
+      "shape": [
+        246,
+        260
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 2048,
+      "height": 2048,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_properties.py::test_zoom_in_doesnt_change_rendering"
+    },
+    {
+      "name": "xpt_zoom_in_doesnt_change_rendering_1",
+      "category": "xpt",
+      "file": "cases/xpt_zoom_in_doesnt_change_rendering_1.npz",
+      "shape": [
+        126,
+        133
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "x_range": [
+        -20037508.342789244,
+        -2.2351741790771484e-08
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_properties.py::test_zoom_in_doesnt_change_rendering"
+    },
+    {
+      "name": "xpt_curvilinear_memory_limit_and_minzoom_0",
+      "category": "xpt",
+      "file": "cases/xpt_curvilinear_memory_limit_and_minzoom_0.npz",
+      "shape": [
+        79,
+        364
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        -10018754.171394633
+      ],
+      "y_range": [
+        10018754.171394633,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_grids.py::test_curvilinear_memory_limit_and_minzoom"
+    },
+    {
+      "name": "xpt_issue_206_mock_renders_1",
+      "category": "xpt",
+      "file": "cases/xpt_issue_206_mock_renders_1.npz",
+      "shape": [
+        27,
+        17
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        15028131.257091891,
+        20037508.3427892
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        5009377.085697327
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_issue_206_mock_renders[tile2]"
+    },
+    {
+      "name": "xpt_datashader_nearest_regridding_0",
+      "category": "xpt",
+      "file": "cases/xpt_datashader_nearest_regridding_0.npz",
+      "shape": [
+        4,
+        30
+      ],
+      "values_dtype": "int64",
+      "coords_dtype": [
+        "int64",
+        "int64"
+      ],
+      "width": 30,
+      "height": 4,
+      "x_range": [
+        -0.5,
+        29.5
+      ],
+      "y_range": [
+        -0.5,
+        3.5
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_pipeline.py::test_datashader_nearest_regridding"
+    },
+    {
+      "name": "xpt_wms_getmap_across_grids_0",
+      "category": "xpt",
+      "file": "cases/xpt_wms_getmap_across_grids_0.npz",
+      "shape": [
+        271,
+        365
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -2.2351741790771484e-08,
+        10018754.17139459
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        10018754.171394633
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_metadata.py::test_wms_getmap_across_grids[era5]"
+    },
+    {
+      "name": "xpt_wms_getmap_across_grids_1",
+      "category": "xpt",
+      "file": "cases/xpt_wms_getmap_across_grids_1.npz",
+      "shape": [
+        271,
+        364
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -2.2351741790771484e-08,
+        10018754.17139459
+      ],
+      "y_range": [
+        2.2351741790771484e-08,
+        10018754.171394633
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_metadata.py::test_wms_getmap_across_grids[ifs]"
+    },
+    {
+      "name": "xpt_get_map_jpeg_0",
+      "category": "xpt",
+      "file": "cases/xpt_get_map_jpeg_0.npz",
+      "shape": [
+        25,
+        53
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 128,
+      "height": 128,
+      "x_range": [
+        -160.0,
+        -30.0
+      ],
+      "y_range": [
+        15.0,
+        75.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_plugin.py::test_get_map_jpeg"
+    },
+    {
+      "name": "xpt_get_map_opaque_bgcolor_0",
+      "category": "xpt",
+      "file": "cases/xpt_get_map_opaque_bgcolor_0.npz",
+      "shape": [
+        9,
+        21
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 128,
+      "height": 128,
+      "x_range": [
+        -140.0,
+        -100.0
+      ],
+      "y_range": [
+        60.0,
+        85.0
+      ],
+      "nan_pixels": 5760,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_plugin.py::test_get_map_opaque_bgcolor"
+    },
+    {
+      "name": "xpt_get_map_multiscale_levels_0",
+      "category": "xpt",
+      "file": "cases/xpt_get_map_multiscale_levels_0.npz",
+      "shape": [
+        64,
+        64
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -1252344.271424327,
+        -939258.2035682462
+      ],
+      "y_range": [
+        6261721.357121639,
+        6574807.42497772
+      ],
+      "nan_pixels": 60316,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_plugin.py::test_get_map_multiscale_levels[zoom7_finest]"
+    },
+    {
+      "name": "xpt_get_map_multiscale_levels_1",
+      "category": "xpt",
+      "file": "cases/xpt_get_map_multiscale_levels_1.npz",
+      "shape": [
+        16,
+        16
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -1252344.271424327,
+        0.0
+      ],
+      "y_range": [
+        6261721.357121639,
+        7514065.628545966
+      ],
+      "nan_pixels": 65206,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_plugin.py::test_get_map_multiscale_levels[zoom5_coarsest]"
+    },
+    {
+      "name": "xpt_get_map_axis_order_0",
+      "category": "xpt",
+      "file": "cases/xpt_get_map_axis_order_0.npz",
+      "shape": [
+        25,
+        53
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -160.0,
+        -30.0
+      ],
+      "y_range": [
+        15.0,
+        75.0
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_plugin.py::test_get_map_axis_order"
+    },
+    {
+      "name": "xpt_app_router_0",
+      "category": "xpt",
+      "file": "cases/xpt_app_router_0.npz",
+      "shape": [
+        9,
+        9
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -8766409.89997,
+        -7514065.628546
+      ],
+      "y_range": [
+        5009377.085697,
+        6261721.357122
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_wms/test_wms_plugin.py::test_app_router"
+    },
+    {
+      "name": "xpt_colormap_tile_endpoint_0",
+      "category": "xpt",
+      "file": "cases/xpt_colormap_tile_endpoint_0.npz",
+      "shape": [
+        25,
+        53
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 58392,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_tiles/test_tiles_plugin.py::test_colormap_tile_endpoint"
+    },
+    {
+      "name": "xpt_tilejson_endpoint_0",
+      "category": "xpt",
+      "file": "cases/xpt_tilejson_endpoint_0.npz",
+      "shape": [
+        90,
+        184
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 0,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_tiles/test_tiles_plugin.py::test_tilejson_endpoint"
+    },
+    {
+      "name": "xpt_native_at_root_multiscale_tiles_0",
+      "category": "xpt",
+      "file": "cases/xpt_native_at_root_multiscale_tiles_0.npz",
+      "shape": [
+        16,
+        16
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.34278925
+      ],
+      "y_range": [
+        -20037508.34278925,
+        20037508.342789244
+      ],
+      "nan_pixels": 65532,
+      "notes": "input of xpublish-tiles 2124bc5 tests/test_xpublish/test_tiles/test_tiles_plugin.py::test_native_at_root_multiscale_tiles"
+    },
+    {
+      "name": "tile_3857_z0_0_0",
+      "category": "tiles",
+      "file": "cases/tile_3857_z0_0_0.npz",
+      "shape": [
+        170,
+        360
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.342789244
+      ],
+      "y_range": [
+        -20037508.342789244,
+        20037508.342789244
+      ],
+      "nan_pixels": 1746,
+      "notes": "1-degree global grid in EPSG:3857 metres: x even, y uneven"
+    },
+    {
+      "name": "tile_3857_z1_1_0",
+      "category": "tiles",
+      "file": "cases/tile_3857_z1_1_0.npz",
+      "shape": [
+        86,
+        181
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        0.0,
+        20037508.342789244
+      ],
+      "y_range": [
+        0.0,
+        20037508.342789244
+      ],
+      "nan_pixels": 4275,
+      "notes": "1-degree global grid in EPSG:3857 metres: x even, y uneven"
+    },
+    {
+      "name": "tile_3857_z2_1_1",
+      "category": "tiles",
+      "file": "cases/tile_3857_z2_1_1.npz",
+      "shape": [
+        69,
+        92
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -10018754.171394622,
+        0.0
+      ],
+      "y_range": [
+        0.0,
+        10018754.171394622
+      ],
+      "nan_pixels": 2132,
+      "notes": "1-degree global grid in EPSG:3857 metres: x even, y uneven"
+    },
+    {
+      "name": "tile_3857_z3_4_3",
+      "category": "tiles",
+      "file": "cases/tile_3857_z3_4_3.npz",
+      "shape": [
+        43,
+        47
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        0.0,
+        5009377.085697311
+      ],
+      "y_range": [
+        9.313225746154785e-10,
+        5009377.085697312
+      ],
+      "nan_pixels": 57547,
+      "notes": "1-degree global grid in EPSG:3857 metres: x even, y uneven"
+    },
+    {
+      "name": "tile_3857_z5_17_11",
+      "category": "tiles",
+      "file": "cases/tile_3857_z5_17_11.npz",
+      "shape": [
+        10,
+        13
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        1252344.271424327,
+        2504688.542848655
+      ],
+      "y_range": [
+        5009377.085697311,
+        6261721.357121639
+      ],
+      "nan_pixels": 0,
+      "notes": "1-degree global grid in EPSG:3857 metres: x even, y uneven"
+    },
+    {
+      "name": "tile_3857_z7_70_50",
+      "category": "tiles",
+      "file": "cases/tile_3857_z7_70_50.npz",
+      "shape": [
+        5,
+        5
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        1878516.4071364924,
+        2191602.474992574
+      ],
+      "y_range": [
+        4070118.8821290648,
+        4383204.9499851465
+      ],
+      "nan_pixels": 65536,
+      "notes": "1-degree global grid in EPSG:3857 metres: x even, y uneven"
+    },
+    {
+      "name": "tile_3857_z2_1_1_float32_coords",
+      "category": "tiles",
+      "file": "cases/tile_3857_z2_1_1_float32_coords.npz",
+      "shape": [
+        69,
+        92
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -10018754.171394622,
+        0.0
+      ],
+      "y_range": [
+        0.0,
+        10018754.171394622
+      ],
+      "nan_pixels": 2132,
+      "notes": "float32 projected coordinates round in float32"
+    },
+    {
+      "name": "tile_3857_z0_descending_lat",
+      "category": "tiles",
+      "file": "cases/tile_3857_z0_descending_lat.npz",
+      "shape": [
+        170,
+        360
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -20037508.342789244,
+        20037508.342789244
+      ],
+      "y_range": [
+        -20037508.342789244,
+        20037508.342789244
+      ],
+      "nan_pixels": 1746,
+      "notes": "north-to-south rows, as ERA5 stores them"
+    },
+    {
+      "name": "lonlat_quarter_degree_downsample",
+      "category": "tiles",
+      "file": "cases/lonlat_quarter_degree_downsample.npz",
+      "shape": [
+        160,
+        200
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        -30.0,
+        20.0
+      ],
+      "y_range": [
+        30.0,
+        70.0
+      ],
+      "nan_pixels": 303,
+      "notes": "even lon/lat grid on a lon/lat canvas"
+    },
+    {
+      "name": "lonlat_quarter_degree_upsample",
+      "category": "tiles",
+      "file": "cases/lonlat_quarter_degree_upsample.npz",
+      "shape": [
+        160,
+        200
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 512,
+      "height": 512,
+      "x_range": [
+        -5.0,
+        0.0
+      ],
+      "y_range": [
+        50.0,
+        55.0
+      ],
+      "nan_pixels": 0,
+      "notes": "even lon/lat grid on a lon/lat canvas"
+    },
+    {
+      "name": "lonlat_quarter_degree_float32",
+      "category": "tiles",
+      "file": "cases/lonlat_quarter_degree_float32.npz",
+      "shape": [
+        160,
+        200
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -12.5,
+        2.5
+      ],
+      "y_range": [
+        45.0,
+        60.0
+      ],
+      "nan_pixels": 0,
+      "notes": "even lon/lat grid on a lon/lat canvas"
+    },
+    {
+      "name": "lonlat_quarter_degree_descending_lat",
+      "category": "tiles",
+      "file": "cases/lonlat_quarter_degree_descending_lat.npz",
+      "shape": [
+        160,
+        200
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -30.0,
+        20.0
+      ],
+      "y_range": [
+        30.0,
+        70.0
+      ],
+      "nan_pixels": 5072,
+      "notes": "even lon/lat grid on a lon/lat canvas"
+    },
+    {
+      "name": "raster_upsample_2x2",
+      "category": "layouts",
+      "file": "cases/raster_upsample_2x2.npz",
+      "shape": [
+        2,
+        2
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        0.0,
+        2.0
+      ],
+      "y_range": [
+        0.0,
+        2.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "raster_downsample_8x",
+      "category": "layouts",
+      "file": "cases/raster_downsample_8x.npz",
+      "shape": [
+        512,
+        512
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "raster_downsample_3x_uneven_fit",
+      "category": "layouts",
+      "file": "cases/raster_downsample_3x_uneven_fit.npz",
+      "shape": [
+        200,
+        301
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 100,
+      "height": 67,
+      "x_range": [
+        0.0,
+        3.0
+      ],
+      "y_range": [
+        0.0,
+        2.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "raster_downsample_descending_y",
+      "category": "layouts",
+      "file": "cases/raster_downsample_descending_y.npz",
+      "shape": [
+        120,
+        120
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 40,
+      "height": 40,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "raster_downsample_descending_x",
+      "category": "layouts",
+      "file": "cases/raster_downsample_descending_x.npz",
+      "shape": [
+        120,
+        120
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 40,
+      "height": 40,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 1600,
+      "notes": "datashader orders span ends on y only"
+    },
+    {
+      "name": "raster_upsample_descending_both",
+      "category": "layouts",
+      "file": "cases/raster_upsample_descending_both.npz",
+      "shape": [
+        20,
+        30
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 128,
+      "height": 96,
+      "x_range": [
+        0.0,
+        3.0
+      ],
+      "y_range": [
+        0.0,
+        2.0
+      ],
+      "nan_pixels": 975,
+      "notes": ""
+    },
+    {
+      "name": "mixed_upsample_x_downsample_y",
+      "category": "layouts",
+      "file": "cases/mixed_upsample_x_downsample_y.npz",
+      "shape": [
+        400,
+        10
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 128,
+      "height": 32,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "mixed_heavy_downsample_x",
+      "category": "layouts",
+      "file": "cases/mixed_heavy_downsample_x.npz",
+      "shape": [
+        24,
+        1536
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 48,
+      "height": 96,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "rect_gaussian_latitudes",
+      "category": "layouts",
+      "file": "cases/rect_gaussian_latitudes.npz",
+      "shape": [
+        96,
+        192
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 128,
+      "x_range": [
+        -180.0,
+        180.0
+      ],
+      "y_range": [
+        -90.0,
+        90.0
+      ],
+      "nan_pixels": 3503,
+      "notes": ""
+    },
+    {
+      "name": "rect_gaussian_latitudes_float32",
+      "category": "layouts",
+      "file": "cases/rect_gaussian_latitudes_float32.npz",
+      "shape": [
+        96,
+        192
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 128,
+      "x_range": [
+        -180.0,
+        180.0
+      ],
+      "y_range": [
+        -90.0,
+        90.0
+      ],
+      "nan_pixels": 3385,
+      "notes": ""
+    },
+    {
+      "name": "rect_log_spaced_downsample",
+      "category": "layouts",
+      "file": "cases/rect_log_spaced_downsample.npz",
+      "shape": [
+        80,
+        80
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 32,
+      "height": 32,
+      "x_range": [
+        1.0,
+        1000.0
+      ],
+      "y_range": [
+        1.0,
+        1000.0
+      ],
+      "nan_pixels": 85,
+      "notes": ""
+    },
+    {
+      "name": "rect_log_spaced_upsample",
+      "category": "layouts",
+      "file": "cases/rect_log_spaced_upsample.npz",
+      "shape": [
+        80,
+        80
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 300,
+      "height": 300,
+      "x_range": [
+        1.0,
+        1000.0
+      ],
+      "y_range": [
+        1.0,
+        1000.0
+      ],
+      "nan_pixels": 7916,
+      "notes": ""
+    },
+    {
+      "name": "rect_subpixel_quads",
+      "category": "layouts",
+      "file": "cases/rect_subpixel_quads.npz",
+      "shape": [
+        30,
+        30
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 16,
+      "height": 16,
+      "x_range": [
+        0.0,
+        100.0
+      ],
+      "y_range": [
+        0.0,
+        100.0
+      ],
+      "nan_pixels": 2,
+      "notes": "many quads narrower than a pixel"
+    },
+    {
+      "name": "even_jitter_1e-7",
+      "category": "layouts",
+      "file": "cases/even_jitter_1e-7.npz",
+      "shape": [
+        100,
+        100
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 40,
+      "height": 40,
+      "x_range": [
+        0.0,
+        10.0
+      ],
+      "y_range": [
+        0.0,
+        10.0
+      ],
+      "nan_pixels": 0,
+      "notes": "allclose still finds these even"
+    },
+    {
+      "name": "even_jitter_1e-7_float32",
+      "category": "layouts",
+      "file": "cases/even_jitter_1e-7_float32.npz",
+      "shape": [
+        100,
+        100
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 40,
+      "height": 40,
+      "x_range": [
+        0.0,
+        10.0
+      ],
+      "y_range": [
+        0.0,
+        10.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "uneven_jitter_1e-3",
+      "category": "layouts",
+      "file": "cases/uneven_jitter_1e-3.npz",
+      "shape": [
+        100,
+        100
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 40,
+      "height": 40,
+      "x_range": [
+        0.0,
+        10.0
+      ],
+      "y_range": [
+        0.0,
+        10.0
+      ],
+      "nan_pixels": 0,
+      "notes": "past allclose: the rectilinear path"
+    },
+    {
+      "name": "large_magnitude_metres",
+      "category": "layouts",
+      "file": "cases/large_magnitude_metres.npz",
+      "shape": [
+        101,
+        101
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        5000000.0,
+        5010000.0
+      ],
+      "y_range": [
+        5000000.0,
+        5010000.0
+      ],
+      "nan_pixels": 6405,
+      "notes": "100 m cells at 5000 km"
+    },
+    {
+      "name": "large_magnitude_metres_float32",
+      "category": "layouts",
+      "file": "cases/large_magnitude_metres_float32.npz",
+      "shape": [
+        101,
+        101
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        5000000.0,
+        5010000.0
+      ],
+      "y_range": [
+        5000000.0,
+        5010000.0
+      ],
+      "nan_pixels": 6273,
+      "notes": ""
+    },
+    {
+      "name": "int16_values",
+      "category": "layouts",
+      "file": "cases/int16_values.npz",
+      "shape": [
+        64,
+        64
+      ],
+      "values_dtype": "int16",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 16,
+      "height": 16,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "float64_values",
+      "category": "layouts",
+      "file": "cases/float64_values.npz",
+      "shape": [
+        64,
+        64
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 16,
+      "height": 16,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "nan_band",
+      "category": "edge",
+      "file": "cases/nan_band.npz",
+      "shape": [
+        64,
+        64
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 8,
+      "height": 8,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 24,
+      "notes": "pixels over only NaN cells are NaN"
+    },
+    {
+      "name": "canvas_1x1",
+      "category": "edge",
+      "file": "cases/canvas_1x1.npz",
+      "shape": [
+        50,
+        50
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 1,
+      "height": 1,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "canvas_1_wide",
+      "category": "edge",
+      "file": "cases/canvas_1_wide.npz",
+      "shape": [
+        50,
+        50
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 1,
+      "height": 300,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "canvas_1_tall",
+      "category": "edge",
+      "file": "cases/canvas_1_tall.npz",
+      "shape": [
+        50,
+        50
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 300,
+      "height": 1,
+      "x_range": [
+        0.0,
+        1.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "range_outside_grid",
+      "category": "edge",
+      "file": "cases/range_outside_grid.npz",
+      "shape": [
+        20,
+        20
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 32,
+      "height": 32,
+      "x_range": [
+        5.0,
+        6.0
+      ],
+      "y_range": [
+        0.0,
+        1.0
+      ],
+      "nan_pixels": 1024,
+      "notes": ""
+    },
+    {
+      "name": "range_overlaps_edge",
+      "category": "edge",
+      "file": "cases/range_overlaps_edge.npz",
+      "shape": [
+        20,
+        20
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 32,
+      "height": 32,
+      "x_range": [
+        0.7,
+        1.7
+      ],
+      "y_range": [
+        -0.4,
+        0.6
+      ],
+      "nan_pixels": 846,
+      "notes": ""
+    },
+    {
+      "name": "range_overlaps_edge_uneven",
+      "category": "edge",
+      "file": "cases/range_overlaps_edge_uneven.npz",
+      "shape": [
+        20,
+        20
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 32,
+      "height": 32,
+      "x_range": [
+        0.7,
+        1.7
+      ],
+      "y_range": [
+        -0.4,
+        0.6
+      ],
+      "nan_pixels": 986,
+      "notes": ""
+    },
+    {
+      "name": "range_inside_one_cell",
+      "category": "edge",
+      "file": "cases/range_inside_one_cell.npz",
+      "shape": [
+        4,
+        4
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 16,
+      "height": 16,
+      "x_range": [
+        1.1,
+        1.3
+      ],
+      "y_range": [
+        1.6,
+        1.9
+      ],
+      "nan_pixels": 0,
+      "notes": ""
+    },
+    {
+      "name": "two_coordinates_each",
+      "category": "edge",
+      "file": "cases/two_coordinates_each.npz",
+      "shape": [
+        2,
+        2
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 7,
+      "height": 5,
+      "x_range": [
+        -1.0,
+        11.0
+      ],
+      "y_range": [
+        -1.0,
+        2.0
+      ],
+      "nan_pixels": 14,
+      "notes": ""
+    }
+  ]
+}
