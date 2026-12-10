@@ -1315,7 +1315,12 @@ fn render<'py, V: numpy::Element + Copy + Into<f64> + Sync>(
     (width, height): (usize, usize),
 ) -> Vec<f64> {
     let view = values.as_array();
-    py.detach(|| raster::apply(plan, height, width, |r, c| view[[r, c]].into()))
+    let ncols = view.ncols();
+    let standard = view.as_standard_layout();
+    let data = standard
+        .as_slice()
+        .expect("a standard-layout array is contiguous");
+    py.detach(|| raster::apply(plan, raster::Grid { data, ncols }, height, width))
 }
 
 #[cfg(feature = "python")]
