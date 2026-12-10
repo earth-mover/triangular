@@ -10,11 +10,11 @@
 #[cfg(feature = "python")]
 use numpy::ndarray::Array2;
 #[cfg(feature = "python")]
-use numpy::{IntoPyArray, PyArray2, PyReadonlyArray2};
+use numpy::{IntoPyArray, PyArray2, PyReadonlyArray1, PyReadonlyArray2};
 #[cfg(feature = "python")]
 use pyo3::exceptions::PyValueError;
 #[cfg(feature = "python")]
-use pyo3::types::{PyModule, PyModuleMethods};
+use pyo3::types::{PyAnyMethods, PyModule, PyModuleMethods};
 #[cfg(feature = "python")]
 use pyo3::{pyfunction, pymodule, wrap_pyfunction, Bound, PyResult, Python};
 use rayon::prelude::*;
@@ -23,6 +23,7 @@ use robust::{incircle, orient2d, Coord};
 use std::borrow::Cow;
 
 mod exact;
+pub mod raster;
 
 const EMPTY: u32 = u32::MAX;
 
@@ -1272,10 +1273,95 @@ fn convex_hull<'py>(
 }
 
 #[cfg(feature = "python")]
+enum Coords<'py> {
+    F32(PyReadonlyArray1<'py, f32>),
+    F64(PyReadonlyArray1<'py, f64>),
+}
+
+#[cfg(feature = "python")]
+impl<'py> Coords<'py> {
+    fn of(array: &Bound<'py, pyo3::PyAny>) -> PyResult<Self> {
+        if let Ok(c) = array.extract::<PyReadonlyArray1<'py, f32>>() {
+            return Ok(Self::F32(c));
+        }
+        Ok(Self::F64(array.extract()?))
+    }
+}
+
+#[cfg(feature = "python")]
+fn contiguous<'a, T: numpy::Element>(c: &'a PyReadonlyArray1<'_, T>) -> PyResult<&'a [T]> {
+    c.as_slice()
+        .map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
+#[cfg(feature = "python")]
+fn plan_over<X: raster::Coord>(
+    x: &[X],
+    y: &Coords<'_>,
+    ranges: ((f64, f64), (f64, f64)),
+    (width, height): (usize, usize),
+) -> PyResult<raster::Plan> {
+    Ok(match y {
+        Coords::F32(y) => raster::plan(x, contiguous(y)?, ranges.0, ranges.1, width, height),
+        Coords::F64(y) => raster::plan(x, contiguous(y)?, ranges.0, ranges.1, width, height),
+    })
+}
+
+#[cfg(feature = "python")]
+fn render<'py, V: numpy::Element + Copy + Into<f64> + Sync>(
+    py: Python<'py>,
+    values: &PyReadonlyArray2<'py, V>,
+    plan: &raster::Plan,
+    (width, height): (usize, usize),
+) -> Vec<f64> {
+    let view = values.as_array();
+    let ncols = view.ncols();
+    let standard = view.as_standard_layout();
+    let data = standard
+        .as_slice()
+        .expect("a standard-layout array is contiguous");
+    py.detach(|| raster::apply(plan, raster::Grid { data, ncols }, height, width))
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::needless_pass_by_value, clippy::too_many_arguments)]
+fn quadmesh_mean<'py>(
+    py: Python<'py>,
+    values: &Bound<'py, pyo3::PyAny>,
+    x: &Bound<'py, pyo3::PyAny>,
+    y: &Bound<'py, pyo3::PyAny>,
+    x_range: (f64, f64),
+    y_range: (f64, f64),
+    width: usize,
+    height: usize,
+) -> PyResult<Bound<'py, PyArray2<f64>>> {
+    let (ranges, size) = ((x_range, y_range), (width, height));
+    let y = Coords::of(y)?;
+    let plan = match Coords::of(x)? {
+        Coords::F32(x) => plan_over(contiguous(&x)?, &y, ranges, size)?,
+        Coords::F64(x) => plan_over(contiguous(&x)?, &y, ranges, size)?,
+    };
+    let out = match values.extract::<PyReadonlyArray2<'py, f32>>() {
+        Ok(v) => render(py, &v, &plan, size),
+        Err(_) => render(
+            py,
+            &values.extract::<PyReadonlyArray2<'py, f64>>()?,
+            &plan,
+            size,
+        ),
+    };
+    Array2::from_shape_vec((height, width), out)
+        .map(|arr| arr.into_pyarray(py))
+        .map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
+#[cfg(feature = "python")]
 #[pymodule(name = "_triangular")]
 fn triangular_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(delaunay, m)?)?;
     m.add_function(wrap_pyfunction!(convex_hull, m)?)?;
+    m.add_function(wrap_pyfunction!(quadmesh_mean, m)?)?;
     Ok(())
 }
 

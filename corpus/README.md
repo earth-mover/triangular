@@ -95,3 +95,14 @@ The generator is deterministic (seed `20250106`) and idempotent: it clears and
 rewrites `cases/` and `manifest.json` on every run. Each reference call runs in a
 subprocess so that the collinear-`convex_hull` segfault cannot abort generation; the
 parent records a negative subprocess return code as `status == "segfault"`.
+
+## quadmesh corpus
+
+`quadmesh/` holds ground truth for `quadmesh_mean`: inputs paired with the output of
+datashader's `Canvas.quadmesh` mean, compared bit for bit by
+`tests/test_quadmesh_equivalence.py`. Each case is one `cases/<name>.npz` with `values`,
+`x`, `y` and `expected`. `manifest.json` records the canvas size, ranges and dtypes.
+
+Categories: `regression` (grids and canvases from real rendering workloads), `tiles`
+(Web Mercator tiles over a 1-degree global grid), `layouts` (grids that exercise each of
+datashader's three paths) and `edge` (tiny canvases, ranges off the grid, NaN bands).
