@@ -22,6 +22,15 @@ points coincident) return an empty array of the correct shape. [CONTRACT.md](CON
 documents the exact behavior, including the few places it intentionally differs from
 `triangle`.
 
+`span_mean` averages a 2-D grid over blocks of cells, one block per output cell. It is the
+compiled inner loop of a raster regrid, so a renderer does not need a runtime JIT:
+
+```python
+grid = np.arange(16, dtype=np.float32).reshape(4, 4)
+starts = np.array([0, 2])
+triangular.span_mean(grid, (starts, [2, 2]), (starts, [2, 2]))  # -> 2x2 block means
+```
+
 ## Layout
 
 ```

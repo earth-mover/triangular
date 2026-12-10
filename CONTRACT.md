@@ -17,7 +17,7 @@ index arrays. It does not parse options, validate point count, or format Python 
 
 The native module is `triangular._triangular` (crate `triangular`, `[lib] name =
 "_triangular"`, cdylib, maturin build backend with `python-source = "python"`) and exports
-exactly two functions.
+three functions: the two geometry functions below and `span_mean`, a raster kernel.
 
 ## `delaunay(points) -> int32 (M, 3)`
 
@@ -51,6 +51,27 @@ a single closed cycle around the hull.
 ```
 convex_hull([[0,0],[0,1],[1,1],[1,0]]) -> (4, 2)
 convex_hull([[0,0],[1,0],[0,1]])       -> (3, 2)
+```
+
+## `span_mean(values, row_first, row_count, col_first, col_count, column_major) -> float64 (H, W)`
+
+The mean of a 2-D grid over one block of cells for each output cell. Output cell `(j, i)`
+covers source rows `row_first[j]` to `row_first[j] + row_count[j]` and source columns
+`col_first[i]` to `col_first[i] + col_count[i]`.
+
+- `values` is float32 or float64, in any memory layout (strided and reversed views are
+  read in place). The Python layer casts other dtypes to float64.
+- NaN cells are skipped. A block with no cells, or only NaN cells, gives NaN.
+- Each mean is a float64 sum over a `u32` count. The sum runs row by row in each block,
+  or column by column when `column_major` is set. The order is part of the contract:
+  callers use it to match another implementation (datashader's quadmesh) bit for bit.
+- A span with a nonzero count must lie inside the grid; a negative start or count, or a
+  span past the edge, raises `ValueError`. A span with a zero count may start anywhere.
+- The core releases the GIL and splits large outputs by row across threads. Each output
+  cell sums on one thread, so the result does not depend on the thread count.
+
+```
+span_mean([[1, 2, nan], [4, 5, 6]], ([0], [2]), ([0, 2], [2, 1])) -> [[3.0, 6.0]]
 ```
 
 ## Degenerate input
