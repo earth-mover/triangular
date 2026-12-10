@@ -30,7 +30,8 @@ def test_matches_datashader(case: dict[str, object]) -> None:
     x_range, y_range = case["x_range"], case["y_range"]
     assert isinstance(x_range, list) and isinstance(y_range, list)
 
-    got = triangular.quadmesh_mean(
+    regrid = {"mean": triangular.quadmesh_mean, "first": triangular.quadmesh_first}
+    got = regrid[str(case.get("reduction", "mean"))](
         values,
         x,
         y,

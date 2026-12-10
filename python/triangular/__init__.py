@@ -9,7 +9,7 @@ except ImportError:
     _triangular = None
 
 __version__ = "0.2.0"
-__all__ = ["__version__", "convex_hull", "delaunay", "quadmesh_mean"]
+__all__ = ["__version__", "convex_hull", "delaunay", "quadmesh_first", "quadmesh_mean"]
 
 _MIN_VERTICES_MSG = "Input must have at least three vertices."
 _NOT_BUILT_MSG = (
@@ -121,6 +121,99 @@ def _as_coords(
     return arr
 
 
+Ranges = tuple[tuple[float, float], tuple[float, float]]
+
+
+def _check_canvas(width: int, height: int) -> None:
+    if width < 1 or height < 1:
+        raise ValueError(f"The canvas must be at least 1x1; got {width}x{height}.")
+
+
+def _as_ranges(x_range: tuple[float, float], y_range: tuple[float, float]) -> Ranges:
+    return (
+        (float(x_range[0]), float(x_range[1])),
+        (float(y_range[0]), float(y_range[1])),
+    )
+
+
+def _curvilinear(
+    grid: npt.NDArray[np.float32 | np.float64],
+    x: npt.ArrayLike,
+    y: npt.ArrayLike,
+    ranges: Ranges,
+    width: int,
+    height: int,
+    *,
+    first: bool,
+) -> npt.NDArray[np.float64]:
+    xs = np.ascontiguousarray(_as_float(x))
+    ys = np.ascontiguousarray(_as_float(y))
+    if grid.ndim != 2 or xs.shape != grid.shape or ys.shape != grid.shape:
+        raise ValueError(
+            "2-D x and y must both have the shape of values;"
+            f" got x {xs.shape}, y {ys.shape}, values {grid.shape}."
+        )
+    if min(grid.shape) < 2:
+        raise ValueError(f"A curvilinear grid must be at least 2x2; got {grid.shape}.")
+    if _triangular is None:
+        raise RuntimeError(_NOT_BUILT_MSG)
+    return _triangular.quadmesh_curvilinear(
+        np.ascontiguousarray(grid), xs, ys, *ranges, int(width), int(height), first
+    )
+
+
+def quadmesh_first(
+    values: npt.ArrayLike,
+    x: npt.ArrayLike,
+    y: npt.ArrayLike,
+    x_range: tuple[float, float],
+    y_range: tuple[float, float],
+    width: int,
+    height: int,
+) -> npt.NDArray[np.float64]:
+    """Regrid a curvilinear grid onto a canvas, as datashader's
+    ``Canvas.quadmesh`` with ``agg=first`` does, bit for bit.
+
+    Parameters
+    ----------
+    values
+        A 2-D array. float32 and float64 are read in place; other dtypes are
+        cast to float64.
+    x, y
+        2-D cell-center coordinates with the shape of ``values``, at least 2x2.
+    x_range, y_range
+        The canvas extent in coordinate units.
+    width, height
+        The canvas size in pixels.
+
+    Returns
+    -------
+    numpy.ndarray
+        A float64 ``(height, width)`` array; row 0 is ``y_range[0]``. Each pixel
+        is the first non-NaN cell, in row-major order, whose quad covers its
+        corner point; a quad with a non-finite corner covers no pixel. NaN where
+        no cell contributes.
+
+    Raises
+    ------
+    ValueError
+        If ``x`` and ``y`` are not 2-D with the shape of ``values``, the grid
+        is smaller than 2x2, or the canvas is empty.
+    RuntimeError
+        If the compiled ``_triangular`` extension is not available.
+    """
+    _check_canvas(width, height)
+    return _curvilinear(
+        _as_float(values),
+        x,
+        y,
+        _as_ranges(x_range, y_range),
+        width,
+        height,
+        first=True,
+    )
+
+
 def quadmesh_mean(
     values: npt.ArrayLike,
     x: npt.ArrayLike,
@@ -168,29 +261,10 @@ def quadmesh_mean(
         If the compiled ``_triangular`` extension is not available.
     """
     grid = _as_float(values)
-    if width < 1 or height < 1:
-        raise ValueError(f"The canvas must be at least 1x1; got {width}x{height}.")
-    ranges = (
-        (float(x_range[0]), float(x_range[1])),
-        (float(y_range[0]), float(y_range[1])),
-    )
+    _check_canvas(width, height)
+    ranges = _as_ranges(x_range, y_range)
     if np.ndim(x) == 2 or np.ndim(y) == 2:
-        xs = np.ascontiguousarray(_as_float(x))
-        ys = np.ascontiguousarray(_as_float(y))
-        if grid.ndim != 2 or xs.shape != grid.shape or ys.shape != grid.shape:
-            raise ValueError(
-                "2-D x and y must both have the shape of values;"
-                f" got x {xs.shape}, y {ys.shape}, values {grid.shape}."
-            )
-        if min(grid.shape) < 2:
-            raise ValueError(
-                f"A curvilinear grid must be at least 2x2; got {grid.shape}."
-            )
-        if _triangular is None:
-            raise RuntimeError(_NOT_BUILT_MSG)
-        return _triangular.quadmesh_mean_curvilinear(
-            np.ascontiguousarray(grid), xs, ys, *ranges, int(width), int(height)
-        )
+        return _curvilinear(grid, x, y, ranges, width, height, first=False)
     xs, ys = _as_coords(x, "x"), _as_coords(y, "y")
     if grid.shape != (ys.shape[0], xs.shape[0]):
         raise ValueError(
