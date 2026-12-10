@@ -17,7 +17,8 @@ index arrays. It does not parse options, validate point count, or format Python 
 
 The native module is `triangular._triangular` (crate `triangular`, `[lib] name =
 "_triangular"`, cdylib, maturin build backend with `python-source = "python"`) and exports
-three functions: the two geometry functions below and `quadmesh_mean`, a raster regrid.
+the two geometry functions below and two raster regrids, `quadmesh_mean` and
+`quadmesh_first`.
 
 ## `delaunay(points) -> int32 (M, 3)`
 
@@ -94,6 +95,13 @@ datashader pixel for pixel on 1-D coordinates, and against datashader's own outp
 ```
 quadmesh_mean([[1, 2], [3, 4]], [0.5, 1.5], [0.5, 1.5], (0, 2), (0, 2), 1, 1) -> [[2.5]]
 ```
+
+## `quadmesh_first(values, x, y, x_range, y_range, width, height) -> float64 (height, width)`
+
+datashader's curvilinear `Canvas.quadmesh` with `agg=first`, bit for bit. `x` and `y` are
+2-D with the shape of `values`, at least 2x2. Corners, pixels and the crossing test are as
+for `quadmesh_mean` with 2-D coordinates; each pixel keeps the first non-NaN cell, in
+row-major order, whose quad covers its corner point. A pixel no cell covers is NaN.
 
 ## Degenerate input
 

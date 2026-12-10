@@ -2912,6 +2912,141 @@
       ],
       "nan_pixels": 32816,
       "notes": ""
+    },
+    {
+      "name": "curvilinear_first_disk",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_first_disk.npz",
+      "shape": [
+        120,
+        120
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 256,
+      "height": 256,
+      "x_range": [
+        -12000000.0,
+        12000000.0
+      ],
+      "y_range": [
+        -16000000.0,
+        16000000.0
+      ],
+      "nan_pixels": 18046,
+      "notes": "off-disk cells are NaN",
+      "reduction": "first"
+    },
+    {
+      "name": "curvilinear_first_down",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_first_down.npz",
+      "shape": [
+        120,
+        120
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 24,
+      "height": 24,
+      "x_range": [
+        -40.0,
+        120.0
+      ],
+      "y_range": [
+        0.0,
+        160.0
+      ],
+      "nan_pixels": 215,
+      "notes": "",
+      "reduction": "first"
+    },
+    {
+      "name": "curvilinear_first_up_f32",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_first_up_f32.npz",
+      "shape": [
+        6,
+        6
+      ],
+      "values_dtype": "float32",
+      "coords_dtype": [
+        "float32",
+        "float32"
+      ],
+      "width": 128,
+      "height": 128,
+      "x_range": [
+        -1.0,
+        8.0
+      ],
+      "y_range": [
+        -5.0,
+        5.0
+      ],
+      "nan_pixels": 9838,
+      "notes": "",
+      "reduction": "first"
+    },
+    {
+      "name": "curvilinear_first_nan_cells",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_first_nan_cells.npz",
+      "shape": [
+        60,
+        60
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 64,
+      "height": 64,
+      "x_range": [
+        0.0,
+        1.2
+      ],
+      "y_range": [
+        -0.1,
+        1.1
+      ],
+      "nan_pixels": 2042,
+      "notes": "",
+      "reduction": "first"
+    },
+    {
+      "name": "curvilinear_first_polar",
+      "category": "curvilinear",
+      "file": "cases/curvilinear_first_polar.npz",
+      "shape": [
+        60,
+        20
+      ],
+      "values_dtype": "float64",
+      "coords_dtype": [
+        "float64",
+        "float64"
+      ],
+      "width": 96,
+      "height": 96,
+      "x_range": [
+        -3.5,
+        3.5
+      ],
+      "y_range": [
+        -3.5,
+        3.5
+      ],
+      "nan_pixels": 5434,
+      "notes": "",
+      "reduction": "first"
     }
   ]
 }

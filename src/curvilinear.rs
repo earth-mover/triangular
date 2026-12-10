@@ -122,11 +122,20 @@ fn scan(
     }
 }
 
-/// The `height` x `width` mean of an `m` x `n` grid with 2-D cell-center coordinates, row-major,
-/// as datashader's curvilinear `Canvas.quadmesh` mean. Quads with a non-finite corner add nothing.
+/// How the cells under a pixel combine, as datashader's reduction of the same name.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Reduction {
+    Mean,
+    /// The first non-NaN cell in row-major order.
+    First,
+}
+
+/// The `height` x `width` canvas of an `m` x `n` grid with 2-D cell-center coordinates, row-major,
+/// as datashader's curvilinear `Canvas.quadmesh`. Quads with a non-finite corner add nothing.
 #[must_use]
 #[allow(clippy::too_many_arguments)]
 pub fn apply<V: Copy + Into<f64> + Sync, X: Coord, Y: Coord>(
+    reduction: Reduction,
     values: &[V],
     x: &[X],
     y: &[Y],
@@ -156,8 +165,9 @@ pub fn apply<V: Copy + Into<f64> + Sync, X: Coord, Y: Coord>(
         let rows = block.len() / width;
         let r0 = b * BLOCK_ROWS;
         let band = (r0 as i64, (r0 + rows) as i64);
-        let mut sums = vec![0.0; block.len()];
-        let mut counts = vec![0_u32; block.len()];
+        let first = reduction == Reduction::First;
+        let mut sums = vec![if first { f64::NAN } else { 0.0 }; block.len()];
+        let mut counts = vec![0_u32; if first { 0 } else { block.len() }];
         for (s, &(lo, hi)) in spans.iter().enumerate() {
             if hi < band.0 || lo >= band.1 {
                 continue;
@@ -178,12 +188,20 @@ pub fn apply<V: Copy + Into<f64> + Sync, X: Coord, Y: Coord>(
                 }
                 scan(xv, yv, canvas, band, |xi, yi| {
                     let k = (yi - r0) * width + xi;
-                    add(&mut sums[k], &mut counts[k], v);
+                    if !first {
+                        add(&mut sums[k], &mut counts[k], v);
+                    } else if sums[k].is_nan() {
+                        sums[k] = v;
+                    }
                 });
             }
         }
-        for (o, (s, c)) in block.iter_mut().zip(sums.into_iter().zip(counts)) {
-            *o = mean(s, c);
+        if first {
+            block.copy_from_slice(&sums);
+        } else {
+            for (o, (s, c)) in block.iter_mut().zip(sums.into_iter().zip(counts)) {
+                *o = mean(s, c);
+            }
         }
     };
     let mut out = vec![f64::NAN; width * height];
