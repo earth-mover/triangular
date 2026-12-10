@@ -3,11 +3,12 @@ import numpy.typing as npt
 
 def delaunay(points: npt.NDArray[np.float64]) -> npt.NDArray[np.int32]: ...
 def convex_hull(points: npt.NDArray[np.float64]) -> npt.NDArray[np.int32]: ...
-def span_mean(
-    values: npt.NDArray[np.float32] | npt.NDArray[np.float64],
-    row_first: npt.NDArray[np.int64],
-    row_count: npt.NDArray[np.int64],
-    col_first: npt.NDArray[np.int64],
-    col_count: npt.NDArray[np.int64],
-    column_major: bool,
+def quadmesh_mean(
+    values: npt.NDArray[np.float32 | np.float64],
+    x: npt.NDArray[np.float32 | np.float64],
+    y: npt.NDArray[np.float32 | np.float64],
+    x_range: tuple[float, float],
+    y_range: tuple[float, float],
+    width: int,
+    height: int,
 ) -> npt.NDArray[np.float64]: ...

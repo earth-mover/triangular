@@ -1273,82 +1273,82 @@ fn convex_hull<'py>(
 }
 
 #[cfg(feature = "python")]
-fn span_bounds(
-    first: &PyReadonlyArray1<'_, i64>,
-    count: &PyReadonlyArray1<'_, i64>,
-    limit: usize,
-    axis: &str,
-) -> PyResult<(Vec<usize>, Vec<usize>)> {
-    let first = first.as_array();
-    let count = count.as_array();
-    if first.len() != count.len() {
-        return Err(PyValueError::new_err(format!(
-            "The {axis} starts and counts differ in length."
-        )));
-    }
-    first
-        .iter()
-        .zip(count.iter())
-        .map(|(&f, &n)| match (usize::try_from(f), usize::try_from(n)) {
-            (Ok(f), Ok(n)) if n == 0 || f + n <= limit => Ok((f, n)),
-            _ => Err(PyValueError::new_err(format!(
-                "Each {axis} span must lie inside the {limit} source {axis}s."
-            ))),
-        })
-        .collect::<PyResult<Vec<_>>>()
-        .map(|pairs| pairs.into_iter().unzip())
+enum Coords<'py> {
+    F32(PyReadonlyArray1<'py, f32>),
+    F64(PyReadonlyArray1<'py, f64>),
 }
 
 #[cfg(feature = "python")]
-fn span_mean_of<'py, T: numpy::Element + Copy + Into<f64> + Sync>(
-    py: Python<'py>,
-    values: &PyReadonlyArray2<'py, T>,
-    rows: (&PyReadonlyArray1<'py, i64>, &PyReadonlyArray1<'py, i64>),
-    cols: (&PyReadonlyArray1<'py, i64>, &PyReadonlyArray1<'py, i64>),
-    column_major: bool,
-) -> PyResult<Bound<'py, PyArray2<f64>>> {
-    let view = values.as_array();
-    let (height, width) = view.dim();
-    let (row_first, row_count) = span_bounds(rows.0, rows.1, height, "row")?;
-    let (col_first, col_count) = span_bounds(cols.0, cols.1, width, "column")?;
-    let out = py.detach(|| {
-        raster::span_mean(
-            |r, c| view[[r, c]].into(),
-            raster::Spans {
-                first: &row_first,
-                count: &row_count,
-            },
-            raster::Spans {
-                first: &col_first,
-                count: &col_count,
-            },
-            column_major,
-        )
-    });
-    Array2::from_shape_vec((row_first.len(), col_first.len()), out)
-        .map(|arr| arr.into_pyarray(py))
+impl<'py> Coords<'py> {
+    fn of(array: &Bound<'py, pyo3::PyAny>) -> PyResult<Self> {
+        if let Ok(c) = array.extract::<PyReadonlyArray1<'py, f32>>() {
+            return Ok(Self::F32(c));
+        }
+        Ok(Self::F64(array.extract()?))
+    }
+}
+
+#[cfg(feature = "python")]
+fn contiguous<'a, T: numpy::Element>(c: &'a PyReadonlyArray1<'_, T>) -> PyResult<&'a [T]> {
+    c.as_slice()
         .map_err(|e| PyValueError::new_err(e.to_string()))
 }
 
 #[cfg(feature = "python")]
+fn plan_over<X: raster::Coord>(
+    x: &[X],
+    y: &Coords<'_>,
+    ranges: ((f64, f64), (f64, f64)),
+    (width, height): (usize, usize),
+) -> PyResult<raster::Plan> {
+    Ok(match y {
+        Coords::F32(y) => raster::plan(x, contiguous(y)?, ranges.0, ranges.1, width, height),
+        Coords::F64(y) => raster::plan(x, contiguous(y)?, ranges.0, ranges.1, width, height),
+    })
+}
+
+#[cfg(feature = "python")]
+fn render<'py, V: numpy::Element + Copy + Into<f64> + Sync>(
+    py: Python<'py>,
+    values: &PyReadonlyArray2<'py, V>,
+    plan: &raster::Plan,
+    (width, height): (usize, usize),
+) -> Vec<f64> {
+    let view = values.as_array();
+    py.detach(|| raster::apply(plan, height, width, |r, c| view[[r, c]].into()))
+}
+
+#[cfg(feature = "python")]
 #[pyfunction]
-#[allow(clippy::needless_pass_by_value)]
-fn span_mean<'py>(
+#[allow(clippy::needless_pass_by_value, clippy::too_many_arguments)]
+fn quadmesh_mean<'py>(
     py: Python<'py>,
     values: &Bound<'py, pyo3::PyAny>,
-    row_first: PyReadonlyArray1<'py, i64>,
-    row_count: PyReadonlyArray1<'py, i64>,
-    col_first: PyReadonlyArray1<'py, i64>,
-    col_count: PyReadonlyArray1<'py, i64>,
-    column_major: bool,
+    x: &Bound<'py, pyo3::PyAny>,
+    y: &Bound<'py, pyo3::PyAny>,
+    x_range: (f64, f64),
+    y_range: (f64, f64),
+    width: usize,
+    height: usize,
 ) -> PyResult<Bound<'py, PyArray2<f64>>> {
-    let rows = (&row_first, &row_count);
-    let cols = (&col_first, &col_count);
-    if let Ok(v) = values.extract::<PyReadonlyArray2<'py, f32>>() {
-        return span_mean_of(py, &v, rows, cols, column_major);
-    }
-    let v = values.extract::<PyReadonlyArray2<'py, f64>>()?;
-    span_mean_of(py, &v, rows, cols, column_major)
+    let (ranges, size) = ((x_range, y_range), (width, height));
+    let y = Coords::of(y)?;
+    let plan = match Coords::of(x)? {
+        Coords::F32(x) => plan_over(contiguous(&x)?, &y, ranges, size)?,
+        Coords::F64(x) => plan_over(contiguous(&x)?, &y, ranges, size)?,
+    };
+    let out = match values.extract::<PyReadonlyArray2<'py, f32>>() {
+        Ok(v) => render(py, &v, &plan, size),
+        Err(_) => render(
+            py,
+            &values.extract::<PyReadonlyArray2<'py, f64>>()?,
+            &plan,
+            size,
+        ),
+    };
+    Array2::from_shape_vec((height, width), out)
+        .map(|arr| arr.into_pyarray(py))
+        .map_err(|e| PyValueError::new_err(e.to_string()))
 }
 
 #[cfg(feature = "python")]
@@ -1356,7 +1356,7 @@ fn span_mean<'py>(
 fn triangular_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(delaunay, m)?)?;
     m.add_function(wrap_pyfunction!(convex_hull, m)?)?;
-    m.add_function(wrap_pyfunction!(span_mean, m)?)?;
+    m.add_function(wrap_pyfunction!(quadmesh_mean, m)?)?;
     Ok(())
 }
 

@@ -9,7 +9,7 @@ except ImportError:
     _triangular = None
 
 __version__ = "0.2.0"
-__all__ = ["__version__", "convex_hull", "delaunay", "span_mean"]
+__all__ = ["__version__", "convex_hull", "delaunay", "quadmesh_mean"]
 
 _MIN_VERTICES_MSG = "Input must have at least three vertices."
 _NOT_BUILT_MSG = (
@@ -101,60 +101,83 @@ def convex_hull(points: npt.ArrayLike) -> npt.NDArray[np.int32]:
     return _as_output(_triangular.convex_hull(pts), 2)
 
 
-def _as_spans(
-    spans: tuple[npt.ArrayLike, npt.ArrayLike],
-) -> tuple[npt.NDArray[np.int64], npt.NDArray[np.int64]]:
-    first, count = spans
-    return (
-        np.ascontiguousarray(first, dtype=np.int64).reshape(-1),
-        np.ascontiguousarray(count, dtype=np.int64).reshape(-1),
-    )
+def _as_float(array: npt.ArrayLike) -> npt.NDArray[np.float32 | np.float64]:
+    arr = np.asarray(array)
+    if arr.dtype not in (np.float32, np.float64):
+        arr = arr.astype(np.float64)
+    return arr
 
 
-def span_mean(
+def _as_coords(
+    coords: npt.ArrayLike, name: str
+) -> npt.NDArray[np.float32 | np.float64]:
+    arr = np.ascontiguousarray(_as_float(coords))
+    if arr.ndim != 1 or arr.shape[0] < 2:
+        raise ValueError(
+            f"{name} must be 1-D with at least two coordinates; got shape {arr.shape}."
+        )
+    if not np.isfinite(arr).all():
+        raise ValueError(f"{name} coordinates must be finite (no NaN or infinity).")
+    return arr
+
+
+def quadmesh_mean(
     values: npt.ArrayLike,
-    rows: tuple[npt.ArrayLike, npt.ArrayLike],
-    cols: tuple[npt.ArrayLike, npt.ArrayLike],
-    *,
-    column_major: bool = False,
+    x: npt.ArrayLike,
+    y: npt.ArrayLike,
+    x_range: tuple[float, float],
+    y_range: tuple[float, float],
+    width: int,
+    height: int,
 ) -> npt.NDArray[np.float64]:
-    """Average a 2-D grid over blocks of cells, one block per output cell.
+    """Regrid a 2-D grid with 1-D coordinates onto a canvas, as datashader's
+    ``Canvas.quadmesh`` mean does, bit for bit.
 
     Parameters
     ----------
     values
-        A 2-D array. float32 and float64 are read in place; other dtypes are
-        cast to float64.
-    rows, cols
-        ``(first, count)`` pairs of integer arrays: output row ``j`` covers
-        source rows ``first[j]`` to ``first[j] + count[j]``, and likewise for
-        columns.
-    column_major
-        Sum each block column by column instead of row by row. The order
-        changes the last bits of a float64 sum.
+        A ``(len(y), len(x))`` array. float32 and float64 are read in place;
+        other dtypes are cast to float64.
+    x, y
+        Cell-center coordinates, at least two each, ascending or descending.
+        Arithmetic runs in their dtype, as it does in datashader.
+    x_range, y_range
+        The canvas extent in coordinate units.
+    width, height
+        The canvas size in pixels.
 
     Returns
     -------
     numpy.ndarray
-        A float64 array of shape ``(len(rows[0]), len(cols[0]))``: the mean of
-        the non-NaN cells in each block, or NaN where there are none.
+        A float64 ``(height, width)`` array; row 0 is ``y_range[0]``. Each pixel
+        is the nearest cell when the canvas is finer than the grid, and the mean
+        of the non-NaN cells under it otherwise; NaN where there are none.
 
     Raises
     ------
     ValueError
-        If ``values`` is not 2-D, or a span runs outside it.
+        If the shapes disagree, a coordinate is not finite, or the canvas is
+        empty.
     RuntimeError
         If the compiled ``_triangular`` extension is not available.
     """
-    grid = np.asarray(values)
-    if grid.ndim != 2:
-        raise ValueError(f"values must be 2-D; got shape {grid.shape}.")
-    if grid.dtype not in (np.float32, np.float64):
-        grid = grid.astype(np.float64)
+    grid = _as_float(values)
+    xs, ys = _as_coords(x, "x"), _as_coords(y, "y")
+    if grid.shape != (ys.shape[0], xs.shape[0]):
+        raise ValueError(
+            f"values must have shape (len(y), len(x)) = {(ys.shape[0], xs.shape[0])};"
+            f" got {grid.shape}."
+        )
+    if width < 1 or height < 1:
+        raise ValueError(f"The canvas must be at least 1x1; got {width}x{height}.")
     if _triangular is None:
         raise RuntimeError(_NOT_BUILT_MSG)
-    row_first, row_count = _as_spans(rows)
-    col_first, col_count = _as_spans(cols)
-    return _triangular.span_mean(
-        grid, row_first, row_count, col_first, col_count, column_major
+    return _triangular.quadmesh_mean(
+        grid,
+        xs,
+        ys,
+        (float(x_range[0]), float(x_range[1])),
+        (float(y_range[0]), float(y_range[1])),
+        int(width),
+        int(height),
     )
