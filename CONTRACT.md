@@ -17,7 +17,7 @@ index arrays. It does not parse options, validate point count, or format Python 
 
 The native module is `triangular._triangular` (crate `triangular`, `[lib] name =
 "_triangular"`, cdylib, maturin build backend with `python-source = "python"`) and exports
-exactly two functions.
+three functions: the two geometry functions below and `quadmesh_mean`, a raster regrid.
 
 ## `delaunay(points) -> int32 (M, 3)`
 
@@ -51,6 +51,33 @@ a single closed cycle around the hull.
 ```
 convex_hull([[0,0],[0,1],[1,1],[1,0]]) -> (4, 2)
 convex_hull([[0,0],[1,0],[0,1]])       -> (3, 2)
+```
+
+## `quadmesh_mean(values, x, y, x_range, y_range, width, height) -> float64 (height, width)`
+
+The mean of a `(len(y), len(x))` grid on a `height` x `width` canvas, equal bit for bit to
+datashader's `Canvas.quadmesh` with its default mean reduction and 1-D coordinates. Row 0 is
+`y_range[0]`. The Python layer has already checked the shapes, cast `values`, `x` and `y` to
+float32 or float64, made `x` and `y` contiguous and finite with at least two entries each,
+and made the canvas at least 1x1.
+
+- Evenly spaced `x` and `y` (`numpy.allclose` to a `linspace`) on a canvas finer than the
+  grid on both axes take the nearest cell. Coarser on both axes, a pixel takes the mean of
+  the cells in its block, summed row by row.
+- Any other layout (uneven spacing, or finer on one axis and coarser on the other) gives
+  each cell the pixels its bounds cover, at least one each unless it sits on the far edge,
+  and sums each pixel's cells column by column.
+- Coordinate arithmetic runs in the coordinate dtype, as numpy runs it, so float32
+  coordinates round as they do in datashader. Each mean is a float64 sum over a `u32`
+  count. NaN cells are skipped; a pixel with no cells, or only NaN cells, is NaN.
+- The core releases the GIL and splits large canvases by row across threads. Each pixel
+  sums on one thread, so the result does not depend on the thread count.
+
+The tests compare against `tests/_quadmesh_reference.py`, a numpy port that matches
+datashader pixel for pixel, and against datashader's own output in `corpus/quadmesh/`.
+
+```
+quadmesh_mean([[1, 2], [3, 4]], [0.5, 1.5], [0.5, 1.5], (0, 2), (0, 2), 1, 1) -> [[2.5]]
 ```
 
 ## Degenerate input

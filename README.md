@@ -22,12 +22,24 @@ points coincident) return an empty array of the correct shape. [CONTRACT.md](CON
 documents the exact behavior, including the few places it intentionally differs from
 `triangle`.
 
+`quadmesh_mean` regrids a 2-D grid with 1-D coordinates onto a canvas, equal bit for bit to
+datashader's `Canvas.quadmesh` mean, with no runtime JIT:
+
+```python
+grid = np.arange(16, dtype=np.float32).reshape(4, 4)
+centers = np.arange(4) + 0.5
+triangular.quadmesh_mean(
+    grid, centers, centers, (0, 4), (0, 4), 2, 2
+)  # -> 2x2 block means
+```
+
 ## Layout
 
 ```
 python/triangular/   Python package: input coercion, validation, error contract.
 src/                 Rust geometry core, built with PyO3.
 corpus/              Validation corpus recorded from the triangle library.
+corpus/quadmesh/     quadmesh_mean corpus recorded from datashader.
 tests/               pytest suite: equivalence, invariants, degenerate cases, benchmarks.
 CONTRACT.md          Spec for the native core.
 ```
