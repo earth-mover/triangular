@@ -22,3 +22,11 @@ def quadmesh_curvilinear(
     height: int,
     first: bool,
 ) -> npt.NDArray[np.float64]: ...
+def shade_linear(
+    values: npt.NDArray[np.float32 | np.float64],
+    lut: npt.NDArray[np.uint8],
+    span: tuple[float, float],
+    under: tuple[int, int, int, int] | None,
+    over: tuple[int, int, int, int] | None,
+    flip: bool,
+) -> npt.NDArray[np.uint8]: ...

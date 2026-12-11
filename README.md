@@ -34,6 +34,18 @@ triangular.quadmesh_mean(
 )  # -> 2x2 block means
 ```
 
+`shade_linear` colours an aggregate into RGBA bytes, equal bit for bit to datashader's
+`shade(how="linear", span=span)` with a matplotlib colormap, and can give finite values
+outside the span their own colours:
+
+```python
+cmap = matplotlib.colormaps["Blues"]
+lut = np.concatenate(
+    [cmap(np.r_[np.arange(cmap.N), -1, cmap.N], bytes=True), cmap([np.nan], bytes=True)]
+)
+triangular.shade_linear(agg, lut, (0.1, 2.0), under=(0, 0, 0, 0), flip=True)
+```
+
 ## Layout
 
 ```
