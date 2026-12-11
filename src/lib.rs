@@ -10,9 +10,7 @@
 #[cfg(feature = "python")]
 use numpy::ndarray::Array2;
 #[cfg(feature = "python")]
-use numpy::{
-    IntoPyArray, PyArray2, PyArray3, PyReadonlyArray1, PyReadonlyArray2, PyReadonlyArray3,
-};
+use numpy::{IntoPyArray, PyArray2, PyReadonlyArray1, PyReadonlyArray2, PyReadonlyArray3};
 #[cfg(feature = "python")]
 use pyo3::exceptions::PyValueError;
 #[cfg(feature = "python")]
@@ -28,7 +26,6 @@ pub mod curvilinear;
 mod exact;
 pub mod png_rgba;
 pub mod raster;
-pub mod shade;
 
 const EMPTY: u32 = u32::MAX;
 
@@ -1491,67 +1488,6 @@ fn quadmesh_curvilinear<'py>(
 }
 
 #[cfg(feature = "python")]
-fn shade_detached<T: shade::Sample + numpy::Element + Sync>(
-    py: Python<'_>,
-    values: &PyReadonlyArray2<'_, T>,
-    palette: &shade::Palette<'_>,
-    span: (f64, f64),
-    flip: bool,
-) -> (Vec<u8>, (usize, usize)) {
-    let view = values.as_array();
-    let standard = view.as_standard_layout();
-    let data = standard
-        .as_slice()
-        .expect("a standard-layout array is contiguous");
-    let out = py.detach(|| shade::shade_linear(data, view.ncols(), palette, span, flip));
-    (out, view.dim())
-}
-
-#[cfg(feature = "python")]
-#[pyfunction]
-#[allow(clippy::needless_pass_by_value)]
-fn shade_linear<'py>(
-    py: Python<'py>,
-    values: &Bound<'py, pyo3::PyAny>,
-    lut: PyReadonlyArray2<'py, u8>,
-    span: (f64, f64),
-    under: Option<[u8; 4]>,
-    over: Option<[u8; 4]>,
-    flip: bool,
-) -> PyResult<Bound<'py, PyArray3<u8>>> {
-    let lut = lut.as_array();
-    if lut.ncols() != 4 || lut.nrows() < 4 {
-        return Err(PyValueError::new_err(format!(
-            "lut must have shape (N + 3, 4) with N >= 1; got {:?}.",
-            lut.shape()
-        )));
-    }
-    let rows: Vec<[u8; 4]> = lut
-        .rows()
-        .into_iter()
-        .map(|r| [r[0], r[1], r[2], r[3]])
-        .collect();
-    let palette = shade::Palette {
-        lut: &rows,
-        under,
-        over,
-    };
-    let (out, (height, width)) = match values.extract::<PyReadonlyArray2<'py, f32>>() {
-        Ok(v) => shade_detached(py, &v, &palette, span, flip),
-        Err(_) => shade_detached(
-            py,
-            &values.extract::<PyReadonlyArray2<'py, f64>>()?,
-            &palette,
-            span,
-            flip,
-        ),
-    };
-    numpy::ndarray::Array3::from_shape_vec((height, width, 4), out)
-        .map(|arr| arr.into_pyarray(py))
-        .map_err(|e| PyValueError::new_err(e.to_string()))
-}
-
-#[cfg(feature = "python")]
 #[pyfunction]
 #[allow(clippy::needless_pass_by_value)]
 fn encode_png_rgba<'py>(
@@ -1584,7 +1520,6 @@ fn triangular_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(convex_hull, m)?)?;
     m.add_function(wrap_pyfunction!(quadmesh_mean, m)?)?;
     m.add_function(wrap_pyfunction!(quadmesh_curvilinear, m)?)?;
-    m.add_function(wrap_pyfunction!(shade_linear, m)?)?;
     m.add_function(wrap_pyfunction!(encode_png_rgba, m)?)?;
     Ok(())
 }

@@ -16,7 +16,6 @@ __all__ = [
     "encode_png_rgba",
     "quadmesh_first",
     "quadmesh_mean",
-    "shade_linear",
 ]
 
 _MIN_VERTICES_MSG = "Input must have at least three vertices."
@@ -282,68 +281,6 @@ def quadmesh_mean(
     if _triangular is None:
         raise RuntimeError(_NOT_BUILT_MSG)
     return _triangular.quadmesh_mean(grid, xs, ys, *ranges, int(width), int(height))
-
-
-def shade_linear(
-    values: npt.ArrayLike,
-    lut: npt.ArrayLike,
-    span: tuple[float, float],
-    *,
-    under: tuple[int, int, int, int] | None = None,
-    over: tuple[int, int, int, int] | None = None,
-    flip: bool = False,
-) -> npt.NDArray[np.uint8]:
-    """Colour a 2-D aggregate as datashader's ``shade(how="linear", span=span)``
-    does with a matplotlib colormap, bit for bit.
-
-    Parameters
-    ----------
-    values
-        A 2-D array. float32 and float64 are read in place; other dtypes are
-        cast to float64. The clip and the span comparisons run in this dtype.
-    lut
-        ``(N + 3, 4)`` uint8 rows: the ``N`` colours, then the under, over and
-        bad colours, as matplotlib's ``Colormap.__call__(..., bytes=True)``
-        reads them.
-    span
-        The values that map to the first and the last colour.
-    under, over
-        RGBA colours for finite values below or above ``span``. ``None`` keeps
-        the clipped colormap colour.
-    flip
-        Emit the rows bottom to top.
-
-    Returns
-    -------
-    numpy.ndarray
-        A uint8 ``(height, width, 4)`` array. NaN takes the bad colour with
-        alpha 0, every other value alpha 255; an all-NaN input is all zeros.
-
-    Raises
-    ------
-    ValueError
-        If ``values`` is not 2-D or ``lut`` does not have shape ``(N + 3, 4)``.
-    RuntimeError
-        If the compiled ``_triangular`` extension is not available.
-    """
-    grid = _as_float(values)
-    if grid.ndim != 2:
-        raise ValueError(f"values must be 2-D; got shape {grid.shape}.")
-    colors = np.ascontiguousarray(lut, dtype=np.uint8)
-    if colors.ndim != 2 or colors.shape[0] < 4 or colors.shape[1] != 4:
-        raise ValueError(
-            f"lut must have shape (N + 3, 4) with N >= 1; got {colors.shape}."
-        )
-    if _triangular is None:
-        raise RuntimeError(_NOT_BUILT_MSG)
-    return _triangular.shade_linear(
-        grid,
-        colors,
-        (float(span[0]), float(span[1])),
-        under,
-        over,
-        bool(flip),
-    )
 
 
 def encode_png_rgba(rgba: npt.ArrayLike) -> bytes:
