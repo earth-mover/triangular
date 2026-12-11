@@ -10,11 +10,11 @@
 #[cfg(feature = "python")]
 use numpy::ndarray::Array2;
 #[cfg(feature = "python")]
-use numpy::{IntoPyArray, PyArray2, PyReadonlyArray1, PyReadonlyArray2};
+use numpy::{IntoPyArray, PyArray2, PyReadonlyArray1, PyReadonlyArray2, PyReadonlyArray3};
 #[cfg(feature = "python")]
 use pyo3::exceptions::PyValueError;
 #[cfg(feature = "python")]
-use pyo3::types::{PyAnyMethods, PyModule, PyModuleMethods};
+use pyo3::types::{PyAnyMethods, PyBytes, PyModule, PyModuleMethods};
 #[cfg(feature = "python")]
 use pyo3::{pyfunction, pymodule, wrap_pyfunction, Bound, PyResult, Python};
 use rayon::prelude::*;
@@ -24,6 +24,7 @@ use std::borrow::Cow;
 
 pub mod curvilinear;
 mod exact;
+pub mod png_rgba;
 pub mod raster;
 
 const EMPTY: u32 = u32::MAX;
@@ -1487,12 +1488,39 @@ fn quadmesh_curvilinear<'py>(
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::needless_pass_by_value)]
+fn encode_png_rgba<'py>(
+    py: Python<'py>,
+    rgba: PyReadonlyArray3<'py, u8>,
+) -> PyResult<Bound<'py, PyBytes>> {
+    let (height, width, channels) = rgba.as_array().dim();
+    if channels != 4 {
+        return Err(PyValueError::new_err(format!(
+            "rgba must have shape (height, width, 4); got {:?}.",
+            (height, width, channels)
+        )));
+    }
+    let data = rgba
+        .as_slice()
+        .map_err(|_| PyValueError::new_err("rgba must be C-contiguous."))?;
+    let (width, height) = u32::try_from(width)
+        .and_then(|w| u32::try_from(height).map(|h| (w, h)))
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let png = py
+        .detach(|| png_rgba::encode_rgba(data, width, height))
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    Ok(PyBytes::new(py, &png))
+}
+
+#[cfg(feature = "python")]
 #[pymodule(name = "_triangular")]
 fn triangular_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(delaunay, m)?)?;
     m.add_function(wrap_pyfunction!(convex_hull, m)?)?;
     m.add_function(wrap_pyfunction!(quadmesh_mean, m)?)?;
     m.add_function(wrap_pyfunction!(quadmesh_curvilinear, m)?)?;
+    m.add_function(wrap_pyfunction!(encode_png_rgba, m)?)?;
     Ok(())
 }
 

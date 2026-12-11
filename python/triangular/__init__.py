@@ -9,7 +9,14 @@ except ImportError:
     _triangular = None
 
 __version__ = "0.2.0"
-__all__ = ["__version__", "convex_hull", "delaunay", "quadmesh_first", "quadmesh_mean"]
+__all__ = [
+    "__version__",
+    "convex_hull",
+    "delaunay",
+    "encode_png_rgba",
+    "quadmesh_first",
+    "quadmesh_mean",
+]
 
 _MIN_VERTICES_MSG = "Input must have at least three vertices."
 _NOT_BUILT_MSG = (
@@ -274,3 +281,40 @@ def quadmesh_mean(
     if _triangular is None:
         raise RuntimeError(_NOT_BUILT_MSG)
     return _triangular.quadmesh_mean(grid, xs, ys, *ranges, int(width), int(height))
+
+
+def encode_png_rgba(rgba: npt.ArrayLike) -> bytes:
+    """Encode an RGBA image as PNG bytes that decode to exactly ``rgba``.
+
+    An image with at most 256 distinct colours is written as an 8-bit palette
+    with a tRNS chunk, any other as 8-bit RGBA. The GIL is released while it
+    encodes.
+
+    Parameters
+    ----------
+    rgba
+        A uint8 ``(height, width, 4)`` array, rows top to bottom.
+
+    Returns
+    -------
+    bytes
+        The PNG file.
+
+    Raises
+    ------
+    ValueError
+        If ``rgba`` is not uint8 with shape ``(height, width, 4)``, or is empty.
+    RuntimeError
+        If the compiled ``_triangular`` extension is not available.
+    """
+    image = np.ascontiguousarray(rgba)
+    if image.dtype != np.uint8 or image.ndim != 3 or image.shape[2] != 4:
+        raise ValueError(
+            "rgba must be uint8 with shape (height, width, 4); "
+            f"got {image.dtype} {image.shape}."
+        )
+    if image.shape[0] == 0 or image.shape[1] == 0:
+        raise ValueError(f"rgba must not be empty; got shape {image.shape}.")
+    if _triangular is None:
+        raise RuntimeError(_NOT_BUILT_MSG)
+    return _triangular.encode_png_rgba(image)

@@ -16,6 +16,9 @@ python = ["dep:pyo3", "dep:numpy"]
 pyo3 = { version = "0.30", features = ["extension-module", "abi3-py312"], optional = true }
 numpy = { version = "0.30", optional = true }
 robust = "1.1"
+png = "0.18"
+# Not used directly: the feature makes png compress with zlib-rs, not miniz_oxide.
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 rayon = "1"
 
 [profile.release]
